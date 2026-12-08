@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель управления - Форма света</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-admin">
+  <div class="page-shell">
+    <!-- Top Admin Header -->
+    <header class="site-header">
+      <div class="container admin-header-bar">
+        <div class="admin-title-group">
+          <a href="index.html" class="brand-link">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="5" stroke="#111315" stroke-width="1.5"/>
+              <path d="M8 8H20" stroke="#111315" stroke-width="2" stroke-linecap="square"/>
+              <path d="M14 8V20" stroke="#1D4ED8" stroke-width="2" stroke-linecap="square"/>
+              <circle cx="14" cy="20" r="2.2" fill="#1D4ED8"/>
+            </svg>
+            <span>Форма света · Панель управления</span>
+          </a>
+
+          <span class="demo-badge" role="status">
+            <span class="dot dot-sm"></span>
+            <span>Демо-режим: изменения сразу видны на сайте</span>
+          </span>
+        </div>
+
+        <div class="admin-header-actions">
+          <button id="reset-demo-btn" type="button" class="btn btn-secondary btn-sm">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+            <span>Сбросить демо-данные</span>
+          </button>
+
+          <a href="index.html" class="btn btn-outline-primary btn-sm">
+            <span>Открыть витрину сайта</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Разделы панели управления" class="cat-nav">
+        <div class="container cat-nav-inner">
+          <button type="button" id="tab-products" class="cat-tab is-active" data-tab="products">
+            <span>Товары каталога</span>
+            <span id="tab-products-count" class="cat-tab-count tabular-nums">(28)</span>
+          </button>
+          <button type="button" id="tab-orders" class="cat-tab" data-tab="orders">
+            <span>Заказы и заявки</span>
+            <span id="tab-orders-count" class="cat-tab-count tabular-nums">(5)</span>
+          </button>
+          <button type="button" id="tab-integrations" class="cat-tab" data-tab="integrations">
+            <span>Интеграции и CRM</span>
+            <span class="cat-tab-count tabular-nums">(4)</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-workspace">
+      <h1 class="sr-only">Управление каталогом и заказами «Форма света»</h1>
+
+      <!-- 4-Card KPI Strip -->
+      <section aria-label="Сводка по каталогу и заказам" class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label">Всего товаров</span>
+            <span id="kpi-total" class="kpi-num tabular-nums">28</span>
+          </div>
+          <span class="kpi-icon-box">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+          </span>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label">В наличии</span>
+            <span id="kpi-instock" class="kpi-num kpi-num-success tabular-nums">23</span>
+          </div>
+          <span class="kpi-icon-box kpi-icon-success">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
+          </span>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label">Заканчиваются (&lt; 3 шт.)</span>
+            <span id="kpi-low" class="kpi-num kpi-num-warning tabular-nums">4</span>
+          </div>
+          <span class="kpi-icon-box kpi-icon-warning">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10.3 3.9L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label">Новые заказы</span>
+            <span id="kpi-new-orders" class="kpi-num kpi-num-primary tabular-nums">3</span>
+          </div>
+          <span class="kpi-icon-box kpi-icon-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          </span>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <div id="section-products" class="admin-stack">
+        <section class="admin-panel-box">
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-filters">
+              <label class="admin-search-box">
+                <span class="sr-only">Поиск по названию или артикулу</span>
+                <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+                <input id="admin-search-input" type="search" placeholder="Поиск по названию или артикулу" class="search-input" style="padding-block:7px">
+              </label>
+
+              <select id="admin-cat-filter" aria-label="Фильтр по категории" class="select-control">
+                <option value="all">Все категории</option>
+                <option value="track">Трековые системы</option>
+                <option value="pendant">Подвесные светильники</option>
+                <option value="wall">Настенные бра</option>
+                <option value="table">Настольные и торшеры</option>
+                <option value="accessories">Комплектующие</option>
+              </select>
+
+              <select id="admin-status-filter" aria-label="Фильтр по статусу" class="select-control">
+                <option value="all">Все статусы</option>
+                <option value="В наличии">В наличии</option>
+                <option value="Мало">Мало</option>
+                <option value="Скрыт">Скрыт</option>
+              </select>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button id="bulk-price-btn" type="button" class="btn btn-secondary btn-sm">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                <span>Массовое изменение цен (%)</span>
+              </button>
+
+              <button id="add-product-btn" type="button" class="btn btn-primary btn-sm">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Добавить товар</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Артикул</th>
+                  <th>Название и серия</th>
+                  <th>Категория</th>
+                  <th>Цена ₽</th>
+                  <th>Остаток шт.</th>
+                  <th>Статус</th>
+                  <th style="text-align:right">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Latest Incoming Order Preview Banner -->
+        <section id="latest-order-banner" class="order-preview-banner" aria-label="Последний входящий заказ"></section>
+
+        <!-- CRM Integration Summary Banner -->
+        <section id="crm-summary-banner" class="integration-banner" aria-label="Интеграция с CRM и учетными системами">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:15px;font-weight:600">Возможна интеграция с CRM и складским учетом</span>
+            <span style="font-size:13px;color:var(--on-surface-variant)">Подключаем передачу заказов и синхронизацию остатков с AmoCRM, Битрикс24, МойСклад, 1С и Telegram-ботом через REST API и вебхуки.</span>
+          </div>
+          <button type="button" id="open-integrations-btn" class="btn btn-outline-primary btn-sm">Смотреть интеграции</button>
+        </section>
+      </div>
+
+      <!-- Orders Section -->
+      <section id="section-orders" class="admin-panel-box" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <h2 style="margin:0;font-size:18px;font-weight:600">Заказы и заявки с витрины</h2>
+            <p style="margin:4px 0 0;color:var(--on-surface-variant);font-size:13px">Все заказы, оформленные через корзину или быстрый заказ в Telegram, появляются здесь сразу.</p>
+          </div>
+          <select id="orders-status-filter" aria-label="Фильтр заказов по статусу" class="select-control">
+            <option value="all">Все заказы</option>
+            <option value="Новый">Новый</option>
+            <option value="В работе">В работе</option>
+            <option value="Выполнен">Выполнен</option>
+          </select>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Заказ</th>
+                <th>Покупатель и контакт</th>
+                <th>Состав заказа</th>
+                <th>Итого</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Integrations & CRM Section -->
+      <section id="section-integrations" class="admin-stack" hidden>
+        <div class="admin-panel-box">
+          <div class="admin-toolbar">
+            <div>
+              <h2 style="margin:0;font-size:18px;font-weight:600">Интеграция с CRM, складом и доставкой</h2>
+              <p style="margin:4px 0 0;color:var(--on-surface-variant);font-size:13px">В боевом запуске панель легко связывается с действующими системами бизнеса: заявки падают сразу в воронку продаж, а цены и остатки обновляются автоматически.</p>
+            </div>
+            <span class="demo-badge"><span class="dot dot-sm"></span>REST API · Webhooks · JSON</span>
+          </div>
+        </div>
+
+        <div class="integrations-grid">
+          <article class="integration-card">
+            <div class="integration-card-head">
+              <div>
+                <h3 class="integration-card-title">AmoCRM и Битрикс24</h3>
+                <span class="integration-card-sub">Воронка продаж и контакты клиентов</span>
+              </div>
+              <span class="demo-badge crm-status-pill">Подключено (демо)</span>
+            </div>
+            <p class="integration-card-desc">Автоматическое создание сделки и карточки клиента при каждом оформлении корзины или быстрого заказа. Передача артикулов, суммы, комментария и обратная синхронизация статусов.</p>
+            <div class="integration-card-foot">
+              <span class="mono" style="font-size:12px;color:var(--on-surface-variant)">Триггер: новый заказ</span>
+              <button type="button" class="switch-btn crm-switch" aria-checked="true" aria-label="Переключить AmoCRM и Битрикс24"><span class="switch-knob"></span></button>
+            </div>
+          </article>
+
+          <article class="integration-card">
+            <div class="integration-card-head">
+              <div>
+                <h3 class="integration-card-title">МойСклад и 1С</h3>
+                <span class="integration-card-sub">Остатки, артикулы и обновление цен</span>
+              </div>
+              <span class="demo-badge crm-status-pill">Подключено (демо)</span>
+            </div>
+            <p class="integration-card-desc">Двусторонний обмен по расписанию или вебхуку: актуальное наличие светильников на складе, резервирование под заказ и регулярное обновление оптовых и розничных прайсов без ручного переноса.</p>
+            <div class="integration-card-foot">
+              <span class="mono" style="font-size:12px;color:var(--on-surface-variant)">Обмен: каждые 15 мин</span>
+              <button type="button" class="switch-btn crm-switch" aria-checked="true" aria-label="Переключить МойСклад и 1С"><span class="switch-knob"></span></button>
+            </div>
+          </article>
+
+          <article class="integration-card">
+            <div class="integration-card-head">
+              <div>
+                <h3 class="integration-card-title">Telegram-бот для менеджеров</h3>
+                <span class="integration-card-sub">Уведомления и контроль остатков</span>
+              </div>
+              <span class="demo-badge crm-status-pill">Подключено (демо)</span>
+            </div>
+            <p class="integration-card-desc">Мгновенная карточка нового заказа в рабочий чат с составом корзины и кнопкой «Взять в работу», а также алерты при снижении остатка позиции ниже 3 штук.</p>
+            <div class="integration-card-foot">
+              <span class="mono" style="font-size:12px;color:var(--on-surface-variant)">Канал: чат отдела продаж</span>
+              <button type="button" class="switch-btn crm-switch" aria-checked="true" aria-label="Переключить Telegram-бот"><span class="switch-knob"></span></button>
+            </div>
+          </article>
+
+          <article class="integration-card">
+            <div class="integration-card-head">
+              <div>
+                <h3 class="integration-card-title">REST API, Webhooks и СДЭК</h3>
+                <span class="integration-card-sub">Кастомные связки и службы доставки</span>
+              </div>
+              <span class="demo-badge crm-status-pill">Подключено (демо)</span>
+            </div>
+            <p class="integration-card-desc">Готовый JSON-формат событий заказа для подключения корпоративных CRM, расчета доставки СДЭК/Boxberry, онлайн-эквайринга и выгрузки фидов.</p>
+            <div class="integration-card-foot">
+              <span class="mono" style="font-size:12px;color:var(--on-surface-variant)">Формат: JSON POST</span>
+              <button type="button" class="switch-btn crm-switch" aria-checked="true" aria-label="Переключить REST API и Webhooks"><span class="switch-knob"></span></button>
+            </div>
+          </article>
+        </div>
+
+        <section class="admin-panel-box">
+          <div class="admin-toolbar">
+            <div>
+              <h3 style="margin:0;font-size:16px;font-weight:600">Пример JSON-вебхука для CRM по последнему заказу</h3>
+              <p style="margin:4px 0 0;color:var(--on-surface-variant);font-size:13px">Этот запрос автоматически формируется и отправляется во внешнюю CRM при оформлении заказа на витрине.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" id="copy-webhook-json-btn" class="btn btn-secondary btn-sm">Скопировать JSON</button>
+              <button type="button" id="test-webhook-btn" class="btn btn-primary btn-sm">Отправить тестовый вебхук</button>
+            </div>
+          </div>
+          <div style="padding:16px">
+            <pre id="crm-webhook-preview" class="tg-preview"></pre>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bulk Price Adjust Modal -->
+  <div id="bulk-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title">
+    <div class="modal-card">
+      <div class="overlay-head">
+        <h2 id="bulk-modal-title" class="overlay-title">Массовое изменение цен по категории</h2>
+        <button id="close-bulk-modal" type="button" class="icon-square-btn" aria-label="Закрыть">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="bulk-price-form" class="overlay-body">
+        <div class="form-field">
+          <label class="field-label" for="bulk-cat">Категория товаров</label>
+          <select id="bulk-cat" class="field-input">
+            <option value="all">Весь каталог</option>
+            <option value="track">Трековые системы</option>
+            <option value="pendant">Подвесные светильники</option>
+            <option value="wall">Настенные бра</option>
+            <option value="table">Настольные и торшеры</option>
+            <option value="accessories">Комплектующие</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="bulk-percent">Изменение цены, % (отрицательное для скидки)</label>
+          <input id="bulk-percent" type="number" step="1" min="-50" max="100" value="5" class="field-input mono">
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="kelvin-chip bulk-preset" data-val="-10">-10%</button>
+          <button type="button" class="kelvin-chip bulk-preset" data-val="-5">-5%</button>
+          <button type="button" class="kelvin-chip bulk-preset" data-val="5">+5%</button>
+          <button type="button" class="kelvin-chip bulk-preset" data-val="10">+10%</button>
+        </div>
+
+        <p id="bulk-impact-note" style="margin:0;color:var(--on-surface-variant);font-size:13px"></p>
+      </form>
+      <div class="overlay-foot">
+        <button type="submit" form="bulk-price-form" class="btn btn-primary btn-block">Применить к ценам (с округлением до 100 ₽)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="product-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-card">
+      <div class="overlay-head">
+        <h2 id="product-modal-title" class="overlay-title">Новый товар</h2>
+        <button id="close-product-modal" type="button" class="icon-square-btn" aria-label="Закрыть">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="product-modal-form" class="overlay-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="field-label" for="pm-sku">Артикул</label>
+            <input id="pm-sku" type="text" class="field-input mono" required placeholder="FS-TRK-099">
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-cat">Категория</label>
+            <select id="pm-cat" class="field-input">
+              <option value="track">Трековые системы</option>
+              <option value="pendant">Подвесные светильники</option>
+              <option value="wall">Настенные бра</option>
+              <option value="table">Настольные и торшеры</option>
+              <option value="accessories">Комплектующие</option>
+            </select>
+          </div>
+          <div class="form-field form-field-full">
+            <label class="field-label" for="pm-name">Название светильника</label>
+            <input id="pm-name" type="text" class="field-input" required placeholder="Спот магнитный Prism 15W">
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-series">Серия</label>
+            <input id="pm-series" type="text" class="field-input" value="Серия Linear">
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-kelvin">Цветовая температура</label>
+            <select id="pm-kelvin" class="field-input">
+              <option value="2700K">2700K</option>
+              <option value="3000K" selected>3000K</option>
+              <option value="4000K">4000K</option>
+              <option value="Регулируемая">Регулируемая</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-finish">Цвет корпуса</label>
+            <select id="pm-finish" class="field-input">
+              <option value="Черный матовый">Черный матовый</option>
+              <option value="Белый матовый">Белый матовый</option>
+              <option value="Латунь">Латунь</option>
+              <option value="Графит">Графит</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-ip">Влагозащита</label>
+            <select id="pm-ip" class="field-input">
+              <option value="IP20">IP20</option>
+              <option value="IP44">IP44</option>
+              <option value="IP65">IP65</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-watt">Мощность, Вт</label>
+            <input id="pm-watt" type="number" min="0" max="300" value="15" class="field-input mono">
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-price">Цена, ₽</label>
+            <input id="pm-price" type="number" min="100" step="100" value="9900" class="field-input mono" required>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-stock">Остаток, шт.</label>
+            <input id="pm-stock" type="number" min="0" value="10" class="field-input mono" required>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="pm-photo">Фотография модели</label>
+            <select id="pm-photo" class="field-input">
+              <option value="assets/prod-track-linear.svg">Трековый линейный (темный)</option>
+              <option value="assets/prod-track-spot.svg">Трековый спот (темный)</option>
+              <option value="assets/prod-track-double.svg">Двойной спот (белый)</option>
+              <option value="assets/prod-pendant-brass.svg">Подвес (латунь)</option>
+              <option value="assets/prod-pendant-linear.svg">Линейный подвес (графит)</option>
+              <option value="assets/prod-wall-halo.svg">Настенное бра Halo</option>
+              <option value="assets/prod-table-lamp.svg">Настольная лампа</option>
+              <option value="assets/prod-track-rail.svg">Шинопровод и блок</option>
+            </select>
+          </div>
+        </div>
+      </form>
+      <div class="overlay-foot">
+        <button type="submit" form="product-modal-form" id="pm-submit-btn" class="btn btn-primary btn-block">Сохранить в каталог</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

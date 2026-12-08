@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Форма света - Каталог архитектурного и интерьерного освещения</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <span class="utility-note">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            Доставка по РФ и самовывоз со склада
+          </span>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <a href="tel:+74956421890" class="utility-phone tabular-nums">+7 (495) 642-18-90</a>
+        </div>
+        <div class="utility-right">
+          <span class="utility-note utility-note-city">Склад в Москве: Пн-Сб 09:00-20:00</span>
+          <a href="admin.html" class="demo-admin-pill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Демо-админка</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="site-header">
+      <div class="container header-main">
+        <div class="header-brand-wrap">
+          <a href="index.html" class="brand-link">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="5" stroke="#111315" stroke-width="1.5"/>
+              <path d="M8 8H20" stroke="#111315" stroke-width="2" stroke-linecap="square"/>
+              <path d="M14 8V20" stroke="#1D4ED8" stroke-width="2" stroke-linecap="square"/>
+              <circle cx="14" cy="20" r="2.2" fill="#1D4ED8"/>
+            </svg>
+            <span>Форма света</span>
+          </a>
+
+          <button id="catalog-menu-btn" type="button" class="btn btn-primary" aria-expanded="false" aria-controls="mega-menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <span>Каталог</span>
+          </button>
+
+          <div id="mega-menu" class="mega-menu" hidden></div>
+        </div>
+
+        <div class="search-wrap">
+          <label class="search-box">
+            <span class="sr-only">Поиск по каталогу</span>
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+            <input id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по названию, артикулу или серии (например, FS-TRK или 3000K)" class="search-input">
+            <button id="clear-search-btn" type="button" class="search-clear" hidden aria-label="Очистить поиск">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </label>
+          <div id="search-dropdown" class="search-dropdown" hidden></div>
+        </div>
+
+        <div class="header-actions">
+          <button id="open-fav-btn" type="button" class="action-fav-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1.2 8.2 3 5 6.4 5c2 0 3.6 1 4.6 2.5C12 6 13.6 5 15.6 5 19 5 20.8 8.2 19.5 11.3c-2 4.5-7.5 9.2-7.5 9.2z"/></svg>
+            <span class="action-fav-label">Избранное</span>
+            <span id="fav-count-badge" class="count-pill tabular-nums" hidden>0</span>
+          </button>
+
+          <button id="open-cart-btn" type="button" class="action-cart-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            <span class="cart-btn-meta">
+              <span class="cart-label-text">Корзина</span>
+              <span id="cart-count-badge" class="count-pill count-pill-primary tabular-nums" role="status">3</span>
+              <span id="cart-subtotal" class="cart-subtotal tabular-nums">34 600 ₽</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Category Navigation Strip -->
+      <nav aria-label="Категории каталога" class="cat-nav">
+        <div id="category-tabs" class="container cat-nav-inner"></div>
+      </nav>
+    </header>
+
+    <!-- Main Catalog Workspace -->
+    <main class="main-workspace">
+      <section>
+        <nav id="catalog-breadcrumbs" aria-label="Хлебные крошки" class="breadcrumbs"></nav>
+        <div class="page-title-row">
+          <div class="page-title-group">
+            <h1 id="catalog-h1" class="page-h1">Каталог освещения</h1>
+            <span id="found-counter" class="found-counter tabular-nums">Найдено 27 товаров</span>
+          </div>
+          <button id="mobile-filter-toggle" type="button" class="btn btn-secondary btn-sm mobile-filter-btn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Фильтры</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Filters Bar & Sorting -->
+      <section class="toolbar-row">
+        <div id="active-filters-list" class="active-chips"></div>
+
+        <div class="sort-controls">
+          <label class="sort-label">
+            <span>Сортировка:</span>
+            <select id="sort-select" class="select-control">
+              <option value="popular">Сначала популярные</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="stock">По остатку</option>
+            </select>
+          </label>
+
+          <div class="view-toggle" role="group" aria-label="Вид каталога">
+            <button id="view-grid-btn" type="button" class="view-btn is-active" aria-label="Сетка" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button id="view-list-btn" type="button" class="view-btn" aria-label="Список" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="8" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="8" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split: Sticky Filter Sidebar + 3-Col Grid -->
+      <div class="catalog-split">
+        <aside id="filter-sidebar" class="filter-sidebar" aria-label="Фильтры каталога">
+          <div class="filter-switch-row">
+            <label for="in-stock-toggle" class="filter-switch-label">Только в наличии на складе</label>
+            <button id="in-stock-toggle" type="button" role="switch" aria-checked="false" class="switch-btn">
+              <span class="switch-knob"></span>
+            </button>
+          </div>
+
+          <details open class="filter-group">
+            <summary class="filter-summary">
+              <span>Цена, ₽</span>
+              <svg class="icon icon-sm chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div>
+              <div class="price-inputs">
+                <label class="price-field">
+                  <span class="price-prefix">от</span>
+                  <input id="price-min-input" type="number" min="0" max="60000" step="100" value="2400" aria-label="Цена от" class="price-num-input tabular-nums">
+                </label>
+                <label class="price-field">
+                  <span class="price-prefix">до</span>
+                  <input id="price-max-input" type="number" min="0" max="60000" step="100" value="48000" aria-label="Цена до" class="price-num-input tabular-nums">
+                </label>
+              </div>
+              <div class="price-range-wrap">
+                <input id="price-max-slider" type="range" min="2400" max="48000" step="200" value="48000" aria-label="Максимальная цена" class="price-slider">
+                <div class="price-bounds tabular-nums">
+                  <span>2 400 ₽</span>
+                  <span>48 000 ₽</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details open class="filter-group">
+            <summary class="filter-summary">
+              <span>Цветовая температура</span>
+              <svg class="icon icon-sm chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="kelvin-grid">
+              <button type="button" class="kelvin-chip" data-kelvin="2700K" aria-pressed="false"><span class="dot dot-2700"></span>2700K</button>
+              <button type="button" class="kelvin-chip" data-kelvin="3000K" aria-pressed="false"><span class="dot dot-3000"></span>3000K</button>
+              <button type="button" class="kelvin-chip" data-kelvin="4000K" aria-pressed="false"><span class="dot dot-4000"></span>4000K</button>
+              <button type="button" class="kelvin-chip is-text" data-kelvin="Регулируемая" aria-pressed="false"><span class="dot dot-tunable"></span>Регулируемая</button>
+            </div>
+          </details>
+
+          <details open class="filter-group">
+            <summary class="filter-summary">
+              <span>Цвет корпуса</span>
+              <svg class="icon icon-sm chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="check-list">
+              <label class="check-row"><input type="checkbox" class="finish-check" value="Черный матовый"><span class="dot swatch-black"></span><span>Черный матовый</span></label>
+              <label class="check-row"><input type="checkbox" class="finish-check" value="Белый матовый"><span class="dot swatch-white"></span><span>Белый матовый</span></label>
+              <label class="check-row"><input type="checkbox" class="finish-check" value="Латунь"><span class="dot swatch-brass"></span><span>Латунь</span></label>
+              <label class="check-row"><input type="checkbox" class="finish-check" value="Графит"><span class="dot swatch-graphite"></span><span>Графит</span></label>
+            </div>
+          </details>
+
+          <details open class="filter-group">
+            <summary class="filter-summary">
+              <span>Мощность</span>
+              <svg class="icon icon-sm chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="check-list mono">
+              <label class="check-row"><input type="checkbox" class="watt-check" value="low"><span>до 10 Вт</span></label>
+              <label class="check-row"><input type="checkbox" class="watt-check" value="mid"><span>10-20 Вт</span></label>
+              <label class="check-row"><input type="checkbox" class="watt-check" value="high"><span>от 20 Вт</span></label>
+            </div>
+          </details>
+
+          <details open class="filter-group">
+            <summary class="filter-summary">
+              <span>Влагозащита</span>
+              <svg class="icon icon-sm chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="check-list">
+              <label class="check-row"><input type="checkbox" class="ip-check" value="IP20"><span>IP20 (сухие помещения)</span></label>
+              <label class="check-row"><input type="checkbox" class="ip-check" value="IP44"><span>IP44 (ванная)</span></label>
+              <label class="check-row"><input type="checkbox" class="ip-check" value="IP65"><span>IP65 (улица)</span></label>
+            </div>
+          </details>
+
+          <button id="sidebar-apply-btn" type="button" class="btn btn-primary btn-block tabular-nums">Показать 27 товаров</button>
+        </aside>
+
+        <section class="catalog-results">
+          <div id="product-grid" class="product-grid"></div>
+          <nav id="pagination-bar" aria-label="Навигация по страницам" class="pagination-bar"></nav>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>Форма света - демонстрационный интернет-магазин и админка каталога. Нажмите «/» для быстрого поиска.</div>
+        <div class="footer-links">
+          <a href="index.html?cat=track">Трековые системы</a>
+          <a href="index.html?cat=accessories">Комплектующие 48V</a>
+          <a href="product.html?id=FS-TRK-014">Карточка товара</a>
+          <a href="admin.html">Демо-админка склада</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>

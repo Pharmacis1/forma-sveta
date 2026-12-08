@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карточка светильника - Форма света</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <span class="utility-note">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            Доставка по РФ и самовывоз со склада
+          </span>
+          <span class="utility-divider" aria-hidden="true"></span>
+          <a href="tel:+74956421890" class="utility-phone tabular-nums">+7 (495) 642-18-90</a>
+        </div>
+        <div class="utility-right">
+          <span class="utility-note utility-note-city">Склад в Москве: Пн-Сб 09:00-20:00</span>
+          <a href="admin.html" class="demo-admin-pill">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Демо-админка</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="site-header">
+      <div class="container header-main">
+        <div class="header-brand-wrap">
+          <a href="index.html" class="brand-link">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="5" stroke="#111315" stroke-width="1.5"/>
+              <path d="M8 8H20" stroke="#111315" stroke-width="2" stroke-linecap="square"/>
+              <path d="M14 8V20" stroke="#1D4ED8" stroke-width="2" stroke-linecap="square"/>
+              <circle cx="14" cy="20" r="2.2" fill="#1D4ED8"/>
+            </svg>
+            <span>Форма света</span>
+          </a>
+
+          <button id="catalog-menu-btn" type="button" class="btn btn-primary" aria-expanded="false" aria-controls="mega-menu">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <span>Каталог</span>
+          </button>
+
+          <div id="mega-menu" class="mega-menu" hidden></div>
+        </div>
+
+        <div class="search-wrap">
+          <label class="search-box">
+            <span class="sr-only">Поиск по каталогу</span>
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+            <input id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по названию, артикулу или серии (например, FS-TRK или 3000K)" class="search-input">
+            <button id="clear-search-btn" type="button" class="search-clear" hidden aria-label="Очистить поиск">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </label>
+          <div id="search-dropdown" class="search-dropdown" hidden></div>
+        </div>
+
+        <div class="header-actions">
+          <button id="open-fav-btn" type="button" class="action-fav-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1.2 8.2 3 5 6.4 5c2 0 3.6 1 4.6 2.5C12 6 13.6 5 15.6 5 19 5 20.8 8.2 19.5 11.3c-2 4.5-7.5 9.2-7.5 9.2z"/></svg>
+            <span class="action-fav-label">Избранное</span>
+            <span id="fav-count-badge" class="count-pill tabular-nums" hidden>0</span>
+          </button>
+
+          <button id="open-cart-btn" type="button" class="action-cart-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            <span class="cart-btn-meta">
+              <span class="cart-label-text">Корзина</span>
+              <span id="cart-count-badge" class="count-pill count-pill-primary tabular-nums" role="status">3</span>
+              <span id="cart-subtotal" class="cart-subtotal tabular-nums">34 600 ₽</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Категории каталога" class="cat-nav">
+        <div id="pdp-category-tabs" class="container cat-nav-inner"></div>
+      </nav>
+    </header>
+
+    <!-- Main Product Detail Workspace -->
+    <main class="main-workspace" style="gap:32px">
+      <nav id="pdp-breadcrumbs" aria-label="Хлебные крошки" class="breadcrumbs"></nav>
+
+      <section class="pdp-grid">
+        <div class="pdp-gallery">
+          <div id="pdp-main-stage" class="pdp-main-stage">
+            <span id="pdp-badge" class="card-badge card-badge-hit" hidden>Хит</span>
+            <img id="pdp-main-img" src="assets/prod-track-linear.svg" alt="Светильник">
+            <div id="pdp-blueprint-wrap" hidden style="width:100%;height:100%"></div>
+          </div>
+
+          <div class="pdp-thumbs">
+            <button type="button" class="pdp-thumb-btn" data-view="main" aria-label="Основной ракурс" aria-pressed="true">
+              <img id="thumb-main-img" src="assets/prod-track-linear.svg" alt="Основной ракурс">
+            </button>
+            <button type="button" class="pdp-thumb-btn" data-view="beam" aria-label="Световой луч в интерьере" aria-pressed="false">
+              <img src="assets/prod-beam-interior.svg" class="is-cover" alt="Световой луч в интерьере">
+            </button>
+            <button type="button" class="pdp-thumb-btn" data-view="blueprint" aria-label="Технический чертеж габаритов" aria-pressed="false">
+              <span id="thumb-blueprint-mini" style="width:100%;height:100%;display:block"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pdp-card">
+          <div class="pdp-meta-head">
+            <span id="pdp-sku" class="mono" style="color:var(--on-surface-variant)">Арт. FS-TRK-014</span>
+            <span id="pdp-stock-pill" class="pdp-stock-pill pdp-stock-ok tabular-nums" role="status">
+              <span class="dot dot-sm"></span>
+              <span>В наличии на складе: 14 шт.</span>
+            </span>
+          </div>
+
+          <div>
+            <h1 id="pdp-title" class="page-h1">Магнитный спот Linear 12W</h1>
+            <p id="pdp-desc" class="pdp-desc"></p>
+          </div>
+
+          <div class="variant-block">
+            <div class="variant-head">
+              <span class="variant-label">Цветовая температура</span>
+              <span id="selected-kelvin-label" class="variant-value">3000K теплый белый</span>
+            </div>
+            <div id="kelvin-variants" class="variant-grid">
+              <button type="button" class="var-btn" data-kelvin="2700K" data-label="2700K мягкий теплый" aria-pressed="false">
+                <span class="dot dot-2700"></span><span class="mono">2700K</span>
+              </button>
+              <button type="button" class="var-btn" data-kelvin="3000K" data-label="3000K теплый белый" aria-pressed="true">
+                <span class="dot dot-3000"></span><span class="mono">3000K</span>
+              </button>
+              <button type="button" class="var-btn" data-kelvin="4000K" data-label="4000K нейтральный" aria-pressed="false">
+                <span class="dot dot-4000"></span><span class="mono">4000K</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="variant-block">
+            <div class="variant-head">
+              <span class="variant-label">Цвет корпуса</span>
+              <span id="selected-finish-label" class="variant-value">Черный матовый</span>
+            </div>
+            <div id="finish-variants" class="variant-grid">
+              <button type="button" class="var-btn" data-finish="Черный матовый" aria-pressed="true">
+                <span class="dot swatch-black"></span><span>Черный</span>
+              </button>
+              <button type="button" class="var-btn" data-finish="Белый матовый" aria-pressed="false">
+                <span class="dot swatch-white"></span><span>Белый</span>
+              </button>
+              <button type="button" class="var-btn" data-finish="Латунь" aria-pressed="false">
+                <span class="dot swatch-brass"></span><span>Латунь</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pdp-price-row">
+            <div>
+              <span class="pdp-price-caption">Цена за 1 шт.</span>
+              <span id="pdp-price" class="pdp-price-value tabular-nums">8 900 ₽</span>
+            </div>
+
+            <div class="qty-stepper" role="group" aria-label="Количество">
+              <button id="qty-minus" type="button" class="qty-btn" aria-label="Уменьшить количество">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <span id="qty-value" class="qty-val tabular-nums">1</span>
+              <button id="qty-plus" type="button" class="qty-btn" aria-label="Увеличить количество">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pdp-actions">
+            <button id="add-pdp-to-cart" type="button" class="btn btn-primary btn-block">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+              <span>Добавить в корзину</span>
+            </button>
+            <button id="quick-tg-btn" type="button" class="btn btn-secondary btn-block">
+              <svg class="icon icon-sm" style="color:var(--primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Быстрый заказ в Telegram</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Specifications Table -->
+      <section class="section-divider">
+        <div class="section-head">
+          <h2 class="section-h2">Технические характеристики</h2>
+          <span id="pdp-passport" class="mono" style="font-size:12px;color:var(--on-surface-variant)">Паспорт изделия FS-TRK-014</span>
+        </div>
+        <div id="pdp-specs-table" class="specs-table"></div>
+      </section>
+
+      <!-- Compatible Accessories & Tracks -->
+      <section class="section-divider">
+        <div class="section-head">
+          <h2 class="section-h2">Совместимые комплектующие и шинопроводы</h2>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <button id="add-bundle-btn" type="button" class="btn btn-outline-primary btn-sm">Добавить все 4 комплектом</button>
+            <a href="index.html?cat=accessories" style="display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-weight:500">
+              <span>Все комплектующие</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+            </a>
+          </div>
+        </div>
+        <div id="compat-grid" class="compat-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>Форма света - карточка товара с живыми остатками и подбором совместимой комплектации.</div>
+        <div class="footer-links">
+          <a href="index.html">Вернуться в каталог</a>
+          <a href="admin.html">Изменить цену в админке</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Quick Telegram Order Modal -->
+  <div id="quick-tg-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="quick-tg-title">
+    <div class="modal-card">
+      <div class="overlay-head">
+        <h2 id="quick-tg-title" class="overlay-title">Быстрый заказ в Telegram</h2>
+        <button id="close-quick-tg" type="button" class="icon-square-btn" aria-label="Закрыть окно">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="overlay-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="field-label" for="qtg-name">Ваше имя</label>
+            <input id="qtg-name" type="text" class="field-input" value="Дмитрий">
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="qtg-phone">Телефон</label>
+            <input id="qtg-phone" type="text" class="field-input" value="+7 (926) 440-12-88">
+          </div>
+        </div>
+        <pre id="qtg-preview" class="tg-preview"></pre>
+      </div>
+      <div class="overlay-foot">
+        <button id="qtg-submit-btn" type="button" class="btn btn-primary btn-block">Скопировать и отправить заявку в админку</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
