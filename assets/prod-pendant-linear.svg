@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F8FA"/>
+      <stop offset="100%" stop-color="#ECEEF2"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B7280"/>
+      <stop offset="35%" stop-color="#4B5563"/>
+      <stop offset="100%" stop-color="#2B313A"/>
+    </linearGradient>
+    <linearGradient id="coolGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#DBEAFE" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- Suspension cables -->
+  <line x1="210" y1="0" x2="210" y2="392" stroke="#6B7280" stroke-width="2"/>
+  <line x1="590" y1="0" x2="590" y2="392" stroke="#6B7280" stroke-width="2"/>
+  <rect x="196" y="0" width="28" height="14" rx="2" fill="#374151"/>
+  <rect x="576" y="0" width="28" height="14" rx="2" fill="#374151"/>
+  <!-- Ambient floor shadow & wash -->
+  <polygon points="105,436 695,436 740,590 60,590" fill="url(#coolGlow)"/>
+  <ellipse cx="400" cy="610" rx="295" ry="18" fill="#111315" opacity="0.08" filter="url(#blur)"/>
+  <!-- Slim graphite suspended linear bar -->
+  <rect x="95" y="392" width="610" height="44" rx="4" fill="url(#graphite)"/>
+  <rect x="108" y="384" width="16" height="8" rx="1" fill="#374151"/>
+  <rect x="676" y="384" width="16" height="8" rx="1" fill="#374151"/>
+  <!-- Top machined ridge -->
+  <line x1="97" y1="394" x2="703" y2="394" stroke="#9CA3AF" stroke-width="1.2" opacity="0.6"/>
+  <!-- Opal bottom diffuser -->
+  <rect x="108" y="432" width="584" height="7" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+</svg>

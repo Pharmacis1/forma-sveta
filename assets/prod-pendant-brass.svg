@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F8FA"/>
+      <stop offset="100%" stop-color="#ECEEF2"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B631B"/>
+      <stop offset="28%" stop-color="#E7C97B"/>
+      <stop offset="52%" stop-color="#F5DF9D"/>
+      <stop offset="78%" stop-color="#B98B32"/>
+      <stop offset="100%" stop-color="#6F4E12"/>
+    </linearGradient>
+    <linearGradient id="warmPool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- Ceiling canopy -->
+  <rect x="355" y="0" width="90" height="24" rx="3" fill="url(#brass)"/>
+  <!-- Cord -->
+  <line x1="400" y1="24" x2="400" y2="230" stroke="#1F2329" stroke-width="4.5"/>
+  <!-- Cord grip sleeve -->
+  <rect x="386" y="220" width="28" height="24" rx="3" fill="#23262C"/>
+  <!-- Warm glow below -->
+  <polygon points="354,598 446,598 525,735 275,735" fill="url(#warmPool)"/>
+  <ellipse cx="400" cy="692" rx="108" ry="18" fill="#111315" opacity="0.08" filter="url(#blur)"/>
+  <!-- Main satin brass cylinder -->
+  <rect x="350" y="242" width="100" height="352" rx="6" fill="url(#brass)"/>
+  <ellipse cx="400" cy="242" rx="50" ry="7" fill="#D4AF5A"/>
+  <!-- Dark recessed bottom & warm emitter -->
+  <ellipse cx="400" cy="594" rx="50" ry="11" fill="#4A340B"/>
+  <ellipse cx="400" cy="594" rx="36" ry="7" fill="#FEF3C7"/>
+  <!-- Subtle brushed vertical grain highlights -->
+  <line x1="382" y1="248" x2="382" y2="588" stroke="#FFFBEB" stroke-width="1" opacity="0.45"/>
+</svg>

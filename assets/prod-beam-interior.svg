@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9ECEF"/>
+      <stop offset="70%" stop-color="#E2E5E9"/>
+      <stop offset="100%" stop-color="#D5D9DF"/>
+    </linearGradient>
+    <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F8FA"/>
+      <stop offset="100%" stop-color="#EDEFF2"/>
+    </linearGradient>
+    <radialGradient id="cone1" cx="50%" cy="0%" r="100%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#FDE68A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E2E5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6C7B2"/>
+      <stop offset="100%" stop-color="#BFA98E"/>
+    </linearGradient>
+  </defs>
+  <!-- Ceiling & Wall -->
+  <polygon points="0,0 800,0 800,92 0,92" fill="url(#ceiling)"/>
+  <rect x="0" y="92" width="800" height="418" fill="url(#wall)"/>
+  <rect x="0" y="510" width="800" height="90" fill="url(#floor)"/>
+  <line x1="0" y1="510" x2="800" y2="510" stroke="#9CA3AF" stroke-width="1"/>
+  <!-- Recessed ceiling magnetic track rail -->
+  <rect x="110" y="56" width="580" height="12" rx="2" fill="#181B20"/>
+  <!-- 3 architectural spotlights on rail -->
+  <g fill="#181B20">
+    <rect x="208" y="68" width="24" height="36" rx="3"/>
+    <rect x="388" y="68" width="24" height="36" rx="3"/>
+    <rect x="568" y="68" width="24" height="36" rx="3"/>
+  </g>
+  <!-- Warm 3000K parabolic wall-wash cones -->
+  <path d="M220,104 L305,455 Q220,485 135,455 Z" fill="url(#cone1)"/>
+  <path d="M400,104 L485,455 Q400,485 315,455 Z" fill="url(#cone1)"/>
+  <path d="M580,104 L665,455 Q580,485 495,455 Z" fill="url(#cone1)"/>
+  <!-- Framed minimalist artwork illuminated on gallery wall -->
+  <rect x="330" y="210" width="140" height="185" fill="#FFFFFF" stroke="#1F2329" stroke-width="3"/>
+  <rect x="348" y="228" width="104" height="149" fill="#F5F6F8"/>
+  <line x1="370" y1="265" x2="430" y2="265" stroke="#111315" stroke-width="2.5"/>
+  <line x1="400" y1="265" x2="400" y2="335" stroke="#1D4ED8" stroke-width="2.5"/>
+  <circle cx="400" cy="335" r="7" fill="#1D4ED8"/>
+  <!-- Modern bench plinth foreground -->
+  <rect x="175" y="476" width="450" height="34" rx="2" fill="#C7B299" stroke="#A69076"/>
+</svg>

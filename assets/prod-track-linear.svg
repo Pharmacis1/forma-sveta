@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F8FA"/>
+      <stop offset="100%" stop-color="#ECEEF2"/>
+    </linearGradient>
+    <linearGradient id="barTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#353942"/>
+      <stop offset="50%" stop-color="#1A1D22"/>
+      <stop offset="100%" stop-color="#0E1013"/>
+    </linearGradient>
+    <linearGradient id="barSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22262C"/>
+      <stop offset="100%" stop-color="#111315"/>
+    </linearGradient>
+    <linearGradient id="diffuser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE8A3"/>
+      <stop offset="50%" stop-color="#FFF5D6"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F5F6F8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <ellipse cx="400" cy="605" rx="220" ry="26" fill="#111315" opacity="0.09" filter="url(#blurShadow)"/>
+  <ellipse cx="410" cy="485" rx="260" ry="110" fill="url(#glow)"/>
+  <!-- Magnetic adapter bracket -->
+  <polygon points="335,280 515,198 545,212 365,296" fill="#2A2E35"/>
+  <polygon points="335,280 365,296 365,336 335,320" fill="#181A1F"/>
+  <polygon points="365,296 545,212 545,252 365,336" fill="#121418"/>
+  <!-- Pivoting neck hinge -->
+  <rect x="392" y="308" width="20" height="36" rx="4" transform="rotate(-24 402 326)" fill="#4B5563"/>
+  <!-- Main linear luminaire body -->
+  <polygon points="150,415 585,220 650,252 215,447" fill="url(#barTop)"/>
+  <polygon points="150,415 215,447 215,505 150,473" fill="url(#barSide)"/>
+  <polygon points="215,447 650,252 650,310 215,505" fill="#15181D"/>
+  <!-- End cap -->
+  <polygon points="152,418 212,448 212,501 152,471" fill="#1F2329" stroke="#374151" stroke-width="1"/>
+  <!-- Optical anti-glare louver & warm LED emission -->
+  <polygon points="232,494 636,312 618,303 218,485" fill="url(#diffuser)"/>
+  <g stroke="#111315" stroke-width="2.2" opacity="0.72">
+    <line x1="255" y1="484" x2="245" y2="476"/>
+    <line x1="295" y1="466" x2="285" y2="458"/>
+    <line x1="335" y1="448" x2="325" y2="440"/>
+    <line x1="375" y1="430" x2="365" y2="422"/>
+    <line x1="415" y1="412" x2="405" y2="404"/>
+    <line x1="455" y1="394" x2="445" y2="386"/>
+    <line x1="495" y1="376" x2="485" y2="368"/>
+    <line x1="535" y1="358" x2="525" y2="350"/>
+    <line x1="575" y1="340" x2="565" y2="332"/>
+    <line x1="612" y1="323" x2="602" y2="315"/>
+  </g>
+  <!-- Crisp machined top highlight -->
+  <line x1="154" y1="416" x2="585" y2="221" stroke="#6B7280" stroke-width="1.5" opacity="0.65"/>
+  <line x1="215" y1="447" x2="648" y2="253" stroke="#4B5563" stroke-width="1.2" opacity="0.7"/>
+</svg>
