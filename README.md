@@ -18,4 +18,4 @@
 ### Стек
 HTML5, CSS3, Vanilla JavaScript, SVG, localStorage.
 
-Связь по похожим проектам: Telegram [@volchw](https://t.me/volchw)
+Связь по похожим проектам: Telegram [@an_stelmakh](https://t.me/an_stelmakh)
