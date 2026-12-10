@@ -15,6 +15,8 @@
     catTabs: document.getElementById('pdp-category-tabs'),
     breadcrumbs: document.getElementById('pdp-breadcrumbs'),
     badge: document.getElementById('pdp-badge'),
+    mainStage: document.getElementById('pdp-main-stage'),
+    pdpFavBtn: document.getElementById('pdp-fav-btn'),
     mainImg: document.getElementById('pdp-main-img'),
     blueprintWrap: document.getElementById('pdp-blueprint-wrap'),
     thumbMainImg: document.getElementById('thumb-main-img'),
@@ -26,11 +28,18 @@
     kelvinLabel: document.getElementById('selected-kelvin-label'),
     finishLabel: document.getElementById('selected-finish-label'),
     price: document.getElementById('pdp-price'),
+    oldPrice: document.getElementById('pdp-old-price'),
     qtyMinus: document.getElementById('qty-minus'),
     qtyPlus: document.getElementById('qty-plus'),
     qtyValue: document.getElementById('qty-value'),
+    pdpActions: document.querySelector('.pdp-actions'),
     addCartBtn: document.getElementById('add-pdp-to-cart'),
     quickTgBtn: document.getElementById('quick-tg-btn'),
+    stickyBar: document.getElementById('pdp-sticky-bar'),
+    stickyPrice: document.getElementById('pdp-sticky-price'),
+    stickyVariant: document.getElementById('pdp-sticky-variant'),
+    stickyCartSlot: document.getElementById('pdp-sticky-cart-slot'),
+    stickyTgBtn: document.getElementById('pdp-sticky-tg'),
     passport: document.getElementById('pdp-passport'),
     specsTable: document.getElementById('pdp-specs-table'),
     compatGrid: document.getElementById('compat-grid'),
@@ -88,6 +97,10 @@
     els.mainImg.alt = product.name;
     els.thumbMainImg.src = product.photo;
 
+    if (els.pdpFavBtn) {
+      els.pdpFavBtn.classList.toggle('is-active', store.isFavorite(product.sku));
+    }
+
     const blueprintMarkup = store.buildBlueprintSvg(product);
     els.blueprintWrap.innerHTML = blueprintMarkup;
     els.thumbBlueprintMini.innerHTML = blueprintMarkup;
@@ -103,6 +116,15 @@
     els.title.textContent = product.name;
     els.desc.textContent = product.description;
     els.price.textContent = store.formatRub(product.price);
+    if (els.oldPrice) {
+      const priceInfo = store.getOldPriceInfo(product);
+      if (priceInfo.hasDiscount) {
+        els.oldPrice.textContent = store.formatRub(priceInfo.oldPrice);
+        els.oldPrice.hidden = false;
+      } else {
+        els.oldPrice.hidden = true;
+      }
+    }
     els.passport.textContent = `Паспорт изделия ${product.sku}`;
 
     document.querySelectorAll('#kelvin-variants .var-btn').forEach((btn) => {
@@ -141,7 +163,53 @@
     `).join('')}</div>`;
     els.specsTable.innerHTML = renderCol(leftSpecs) + renderCol(rightSpecs);
 
+    renderStickyBar();
     renderCompatible();
+  }
+
+  function renderStickyBar() {
+    if (!els.stickyPrice || !els.stickyVariant || !els.stickyCartSlot) return;
+    els.stickyPrice.textContent = store.formatRub(product.price);
+    const shortFinish = String(selectedFinish || '').replace(' матовый', '');
+    els.stickyVariant.textContent = `${selectedKelvin} · ${shortFinish}`;
+
+    const variant = { kelvin: selectedKelvin, finish: selectedFinish };
+    const inCartQty = store.getProductCartQty(product.sku, variant);
+    if (inCartQty > 0) {
+      els.stickyCartSlot.innerHTML = `
+        <div class="card-cart-stepper pdp-sticky-stepper">
+          <button type="button" class="card-step-btn" data-sticky-step="-1" aria-label="Уменьшить">${store.ICONS.minus}</button>
+          <button type="button" class="card-step-label tabular-nums" data-sticky-open-cart="1">${inCartQty} в корзине</button>
+          <button type="button" class="card-step-btn" data-sticky-step="1" aria-label="Увеличить">${store.ICONS.plus}</button>
+        </div>
+      `;
+    } else {
+      els.stickyCartSlot.innerHTML = `
+        <button type="button" id="pdp-sticky-add" class="btn btn-primary btn-sm">
+          ${store.ICONS.bagSm}
+          <span>В корзину</span>
+        </button>
+      `;
+    }
+
+    document.getElementById('pdp-sticky-add')?.addEventListener('click', () => {
+      store.addToCart(product.sku, qty, variant);
+      store.syncHeaderBadges();
+      renderStickyBar();
+      store.showToast(`${product.name} (${qty} шт.) добавлен в корзину`);
+    });
+
+    els.stickyCartSlot.querySelectorAll('[data-sticky-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        store.stepProductCartQty(product.sku, Number(btn.dataset.stickyStep), variant);
+        store.syncHeaderBadges();
+        renderStickyBar();
+      });
+    });
+
+    els.stickyCartSlot.querySelector('[data-sticky-open-cart]')?.addEventListener('click', () => {
+      store.openCartDrawer();
+    });
   }
 
   function getCompatibleProducts() {
@@ -152,62 +220,153 @@
     return list.concat(extras).slice(0, 4);
   }
 
-  function renderCompatible() {
-    const list = getCompatibleProducts();
-    els.compatGrid.innerHTML = list.map((c) => `
-      <article class="product-card">
-        <div class="card-media">
-          <span class="stock-pill ${c.stock <= 2 ? 'stock-pill-low' : 'stock-pill-ok'} tabular-nums">
-            <span class="dot dot-sm"></span>
-            <span>${c.stock} шт.</span>
-          </span>
-          <a href="product.html?id=${encodeURIComponent(c.sku)}">
-            <img src="${store.escapeHtml(c.photo)}" alt="${store.escapeHtml(c.name)}">
-          </a>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-sku">Арт. ${store.escapeHtml(c.sku)}</div>
-            <h3 class="card-title"><a href="product.html?id=${encodeURIComponent(c.sku)}">${store.escapeHtml(c.name)}</a></h3>
-          </div>
-          <div class="card-specs">
-            <span class="spec-tag">${store.escapeHtml(c.voltage)}</span>
-            <span class="spec-tag">${store.escapeHtml(c.ip)}</span>
-          </div>
-          <footer class="card-footer">
-            <span class="card-price tabular-nums">${store.formatRub(c.price)}</span>
-            <button type="button" class="btn btn-primary btn-sm compat-add-btn" data-sku="${store.escapeHtml(c.sku)}">В корзину</button>
-          </footer>
-        </div>
-      </article>
-    `).join('');
-
-    els.compatGrid.querySelectorAll('.compat-add-btn').forEach((btn) => {
+  function bindCompatActions() {
+    els.compatGrid.querySelectorAll('.add-card-cart').forEach((btn) => {
       btn.addEventListener('click', () => {
-        store.addToCart(btn.dataset.sku, 1);
+        store.stepProductCartQty(btn.dataset.cartSku, 1);
         store.syncHeaderBadges();
+        const cardFooter = btn.closest('.card-footer');
+        if (cardFooter) {
+          cardFooter.innerHTML = store.renderCardCartControl(btn.dataset.cartSku);
+          bindCompatActions();
+        }
         store.showToast('Комплектующее добавлено в корзину');
+      });
+    });
+
+    els.compatGrid.querySelectorAll('.card-step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sku = btn.dataset.sku;
+        store.stepProductCartQty(sku, Number(btn.dataset.step));
+        store.syncHeaderBadges();
+        const cardFooter = btn.closest('.card-footer');
+        if (cardFooter) {
+          cardFooter.innerHTML = store.renderCardCartControl(sku);
+          bindCompatActions();
+        }
+      });
+    });
+
+    els.compatGrid.querySelectorAll('[data-open-cart]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        store.openCartDrawer();
+      });
+    });
+
+    els.compatGrid.querySelectorAll('.card-fav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = store.toggleFavorite(btn.dataset.favSku);
+        btn.classList.toggle('is-active', res.active);
+        store.syncHeaderBadges();
       });
     });
   }
 
-  // Gallery thumbnail switch
-  document.querySelectorAll('.pdp-thumb-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.view;
-      document.querySelectorAll('.pdp-thumb-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
+  function renderCompatible() {
+    const list = getCompatibleProducts();
+    els.compatGrid.innerHTML = list.map((c) => {
+      const badgeClass = c.badge === 'Хит'
+        ? 'card-badge-hit'
+        : (c.badge === 'Новинка' ? 'card-badge-new' : 'card-badge-sale');
+      const stockClass = c.stock <= 0 ? 'is-out' : (c.stock <= 2 ? 'is-low' : 'is-ok');
+      const stockLabel = c.stock <= 0 ? 'Под заказ' : (c.stock <= 2 ? `Осталось ${c.stock} шт.` : `В наличии · ${c.stock} шт.`);
+      const favActive = store.isFavorite(c.sku);
+      const priceInfo = store.getOldPriceInfo(c);
 
-      if (mode === 'blueprint') {
-        els.mainImg.hidden = true;
-        els.blueprintWrap.hidden = false;
-      } else {
-        els.blueprintWrap.hidden = true;
-        els.mainImg.hidden = false;
-        els.mainImg.src = mode === 'beam' ? 'assets/prod-beam-interior.svg' : product.photo;
-        els.mainImg.classList.toggle('is-cover', mode === 'beam');
-      }
+      return `
+        <article class="product-card" data-sku="${store.escapeHtml(c.sku)}">
+          <div class="card-media">
+            ${c.badge ? `<span class="card-badge ${badgeClass}">${store.escapeHtml(c.badge)}</span>` : ''}
+            <a href="product.html?id=${encodeURIComponent(c.sku)}">
+              <img src="${store.escapeHtml(c.photo)}" alt="${store.escapeHtml(c.name)}" loading="lazy">
+            </a>
+            <button type="button" class="card-fav-btn ${favActive ? 'is-active' : ''}" data-fav-sku="${store.escapeHtml(c.sku)}" aria-label="Добавить в избранное">
+              ${store.ICONS.heart}
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-price-block">
+              <div class="card-price-line">
+                <span class="card-price tabular-nums">${store.formatRub(c.price)}</span>
+                ${priceInfo.hasDiscount ? `<span class="card-old-price tabular-nums">${store.formatRub(priceInfo.oldPrice)}</span>` : ''}
+              </div>
+              <div class="card-stock-line ${stockClass} tabular-nums">
+                <span class="dot dot-sm"></span>
+                <span>${stockLabel}</span>
+              </div>
+            </div>
+            <div class="card-info-block">
+              <div class="card-meta-row">
+                <span class="card-series">${store.escapeHtml(c.series)}</span>
+                <span class="card-sku">${store.escapeHtml(c.sku)}</span>
+              </div>
+              <h3 class="card-title"><a href="product.html?id=${encodeURIComponent(c.sku)}">${store.escapeHtml(c.name)}</a></h3>
+            </div>
+            <div class="card-specs">
+              <span class="card-swatch ${store.getSwatchClass(c.finish)}" title="${store.escapeHtml(c.finish)}"></span>
+              <span class="spec-tag">${store.escapeHtml(c.voltage)}</span>
+              <span class="spec-tag">${store.escapeHtml(c.ip)}</span>
+            </div>
+            <footer class="card-footer">
+              ${store.renderCardCartControl(c.sku)}
+            </footer>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    bindCompatActions();
+  }
+
+  // Gallery thumbnail switch & touch swipe
+  const thumbBtns = Array.from(document.querySelectorAll('.pdp-thumb-btn'));
+  function activateGalleryView(mode) {
+    thumbBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+    if (mode === 'blueprint') {
+      els.mainImg.hidden = true;
+      els.blueprintWrap.hidden = false;
+    } else {
+      els.blueprintWrap.hidden = true;
+      els.mainImg.hidden = false;
+      els.mainImg.src = mode === 'beam' ? 'assets/prod-beam-interior.svg' : product.photo;
+      els.mainImg.classList.toggle('is-cover', mode === 'beam');
+    }
+  }
+
+  thumbBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activateGalleryView(btn.dataset.view);
     });
+  });
+
+  if (els.mainStage) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    els.mainStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    els.mainStage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+      const views = ['main', 'beam', 'blueprint'];
+      const currentIdx = Math.max(0, views.findIndex((v) => {
+        const b = thumbBtns.find((btn) => btn.dataset.view === v);
+        return b && b.getAttribute('aria-pressed') === 'true';
+      }));
+      const nextIdx = dx < 0 ? (currentIdx + 1) % views.length : (currentIdx - 1 + views.length) % views.length;
+      activateGalleryView(views[nextIdx]);
+    }, { passive: true });
+  }
+
+  els.pdpFavBtn?.addEventListener('click', () => {
+    const res = store.toggleFavorite(product.sku);
+    els.pdpFavBtn.classList.toggle('is-active', res.active);
+    store.syncHeaderBadges();
+    store.showToast(res.active ? 'Добавлено в избранное' : 'Удалено из избранного');
   });
 
   // Variant selectors
@@ -216,6 +375,7 @@
       selectedKelvin = btn.dataset.kelvin;
       els.kelvinLabel.textContent = btn.dataset.label;
       document.querySelectorAll('#kelvin-variants .var-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderStickyBar();
     });
   });
 
@@ -224,6 +384,7 @@
       selectedFinish = btn.dataset.finish;
       els.finishLabel.textContent = selectedFinish;
       document.querySelectorAll('#finish-variants .var-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderStickyBar();
     });
   });
 
@@ -245,6 +406,7 @@
   els.addCartBtn?.addEventListener('click', () => {
     store.addToCart(product.sku, qty, { kelvin: selectedKelvin, finish: selectedFinish });
     store.syncHeaderBadges();
+    renderStickyBar();
     store.showToast(`${product.name} (${qty} шт.) добавлен в корзину`);
   });
 
@@ -252,6 +414,7 @@
     const list = getCompatibleProducts();
     list.forEach((c) => store.addToCart(c.sku, 1));
     store.syncHeaderBadges();
+    renderCompatible();
     store.showToast(`Добавлен комплект из ${list.length} позиций`);
   });
 
@@ -272,6 +435,10 @@
   }
 
   els.quickTgBtn?.addEventListener('click', () => {
+    updateQuickTgPreview();
+    els.quickModal.hidden = false;
+  });
+  els.stickyTgBtn?.addEventListener('click', () => {
     updateQuickTgPreview();
     els.quickModal.hidden = false;
   });
@@ -303,7 +470,19 @@
     });
   });
 
+  if (els.pdpActions && els.stickyBar && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const shouldShow = !entry.isIntersecting;
+        els.stickyBar.hidden = !shouldShow;
+        document.body.classList.toggle('has-pdp-sticky', shouldShow);
+      });
+    }, { threshold: 0.05 });
+    observer.observe(els.pdpActions);
+  }
+
   store.initSharedShell({
+    page: 'product',
     onStateChange: () => {
       renderCategoryStrip();
       renderProduct();

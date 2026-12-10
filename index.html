@@ -14,6 +14,28 @@
   <div class="page-shell">
     <!-- Top Utility Bar -->
     <div class="utility-bar">
+      <div class="container mobile-brand-strip">
+        <a href="index.html" class="brand-link mobile-brand-link">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="5" stroke="#111315" stroke-width="1.5"/>
+            <path d="M8 8H20" stroke="#111315" stroke-width="2" stroke-linecap="square"/>
+            <path d="M14 8V20" stroke="#1D4ED8" stroke-width="2" stroke-linecap="square"/>
+            <circle cx="14" cy="20" r="2.2" fill="#1D4ED8"/>
+          </svg>
+          <span>Форма света</span>
+        </a>
+        <div class="mobile-top-right">
+          <a href="tel:+74956421890" class="mobile-top-phone tabular-nums" aria-label="Позвонить +7 (495) 642-18-90">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span class="mobile-phone-text">+7 (495) 642-18-90</span>
+          </a>
+          <a href="admin.html" class="mobile-top-admin">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Админка</span>
+          </a>
+        </div>
+      </div>
+
       <div class="container utility-inner">
         <div class="utility-left">
           <span class="utility-note">
@@ -59,7 +81,7 @@
           <label class="search-box">
             <span class="sr-only">Поиск по каталогу</span>
             <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
-            <input id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по названию, артикулу или серии (например, FS-TRK или 3000K)" class="search-input">
+            <input id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по названию, артикулу, 3000K..." class="search-input">
             <button id="clear-search-btn" type="button" class="search-clear" hidden aria-label="Очистить поиск">
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -93,7 +115,7 @@
 
     <!-- Main Catalog Workspace -->
     <main class="main-workspace">
-      <section>
+      <section class="catalog-hero-head">
         <nav id="catalog-breadcrumbs" aria-label="Хлебные крошки" class="breadcrumbs"></nav>
         <div class="page-title-row">
           <div class="page-title-group">
@@ -104,6 +126,37 @@
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
             <span>Фильтры</span>
           </button>
+        </div>
+      </section>
+
+      <!-- Mobile Ozon/WB Quick Controls Strip -->
+      <section class="mobile-controls-wrap" aria-label="Сортировка и быстрые фильтры">
+        <div class="mobile-pills-row">
+          <button id="mobile-sort-btn" type="button" class="m-pill m-pill-strong">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4v16M7 4l-3 3M7 4l3 3"/><path d="M17 20V4M17 20l-3-3M17 20l3-3"/></svg>
+            <span id="mobile-sort-label">Популярные</span>
+          </button>
+          <button id="mobile-filter-pill" type="button" class="m-pill m-pill-strong">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Фильтры</span>
+            <span id="mobile-filter-badge" class="m-pill-count tabular-nums" hidden>0</span>
+          </button>
+          <button type="button" class="m-pill" data-quick="instock" aria-pressed="false">В наличии</button>
+          <button type="button" class="m-pill" data-quick="hit" aria-pressed="false">Хиты</button>
+          <button type="button" class="m-pill" data-quick="sale" aria-pressed="false">Скидки %</button>
+          <button type="button" class="m-pill" data-quick="2700K" aria-pressed="false">2700K теплый</button>
+          <button type="button" class="m-pill" data-quick="3000K" aria-pressed="false">3000K</button>
+          <button type="button" class="m-pill" data-quick="ip44" aria-pressed="false">IP44+ влажные</button>
+          <button id="mobile-view-toggle" type="button" class="m-pill m-pill-icon" aria-label="Переключить вид карточек" aria-pressed="false">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="8" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="8" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="mobile-feed-meta">
+          <div class="mobile-feed-title-wrap">
+            <span id="mobile-feed-title" class="mobile-feed-title">Все товары</span>
+            <span id="mobile-feed-count" class="mobile-feed-count tabular-nums">27 товаров</span>
+          </div>
+          <button id="mobile-reset-btn" type="button" class="reset-link-btn" hidden>Сбросить фильтры</button>
         </div>
       </section>
 
@@ -135,7 +188,17 @@
 
       <!-- Split: Sticky Filter Sidebar + 3-Col Grid -->
       <div class="catalog-split">
+        <div id="filter-backdrop" class="sheet-backdrop" hidden></div>
         <aside id="filter-sidebar" class="filter-sidebar" aria-label="Фильтры каталога">
+          <div class="filter-sheet-head">
+            <h2 class="overlay-title">Фильтры</h2>
+            <div class="filter-sheet-head-actions">
+              <button id="filter-sheet-reset" type="button" class="reset-link-btn">Сбросить</button>
+              <button id="filter-sheet-close" type="button" class="icon-square-btn" aria-label="Закрыть фильтры">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
           <div class="filter-switch-row">
             <label for="in-stock-toggle" class="filter-switch-label">Только в наличии на складе</label>
             <button id="in-stock-toggle" type="button" role="switch" aria-checked="false" class="switch-btn">
@@ -224,6 +287,9 @@
 
         <section class="catalog-results">
           <div id="product-grid" class="product-grid"></div>
+          <div id="load-more-wrap" class="load-more-wrap" hidden>
+            <button id="load-more-btn" type="button" class="btn btn-secondary btn-block"></button>
+          </div>
           <nav id="pagination-bar" aria-label="Навигация по страницам" class="pagination-bar"></nav>
         </section>
       </div>
@@ -240,6 +306,24 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- Mobile Sort Bottom Sheet -->
+  <div id="mobile-sort-sheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="mobile-sort-title">
+    <div class="sheet-panel sheet-panel-compact">
+      <div class="overlay-head">
+        <h2 id="mobile-sort-title" class="overlay-title">Сортировка</h2>
+        <button id="close-sort-sheet" type="button" class="icon-square-btn" aria-label="Закрыть сортировку">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sort-sheet-list">
+        <button type="button" class="sort-sheet-opt is-active" data-sort="popular"><span>Сначала популярные</span><span class="sort-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="sort-sheet-opt" data-sort="price-asc"><span>Сначала дешевле</span><span class="sort-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="sort-sheet-opt" data-sort="price-desc"><span>Сначала дороже</span><span class="sort-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="sort-sheet-opt" data-sort="stock"><span>По остатку на складе</span><span class="sort-check" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
   </div>
 
   <script src="config.js"></script>

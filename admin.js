@@ -83,6 +83,7 @@
     els.kpiNewOrders.textContent = String(newOrdersCount);
     els.tabProductsCount.textContent = `(${products.length})`;
     els.tabOrdersCount.textContent = `(${orders.length})`;
+    store.syncHeaderBadges();
   }
 
   function renderProductsTable() {
@@ -484,6 +485,11 @@
       els.bulkModal.hidden = true;
       els.productModal.hidden = true;
     }
+  });
+
+  store.initSharedShell({
+    page: 'admin',
+    onStateChange: renderAll
   });
 
   switchTab(activeTab);

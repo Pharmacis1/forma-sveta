@@ -27,7 +27,13 @@
     percent: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
     box: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>',
     checkCircle: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>',
-    alertTriangle: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10.3 3.9L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+    alertTriangle: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10.3 3.9L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    home: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
+    catalogGrid: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>',
+    sort: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4v16M7 4l-3 3M7 4l3 3"/><path d="M17 20V4M17 20l-3-3M17 20l3-3"/></svg>',
+    phone: '<svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>',
+    arrowLeft: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+    bagSm: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>'
   };
 
   function clone(val) {
@@ -264,11 +270,97 @@
     return getCartSummary();
   }
 
+  function getOldPriceInfo(product) {
+    if (!product || !product.badge) {
+      return { hasDiscount: false, discountLabel: '', oldPrice: null };
+    }
+    const match = String(product.badge).trim().match(/^-(\d+)%$/);
+    if (!match) {
+      return { hasDiscount: false, discountLabel: '', oldPrice: null };
+    }
+    const pct = Number(match[1]);
+    if (!pct || pct >= 100) {
+      return { hasDiscount: false, discountLabel: '', oldPrice: null };
+    }
+    const oldPrice = Math.round((Number(product.price) / (1 - pct / 100)) / 100) * 100;
+    return {
+      hasDiscount: true,
+      discountLabel: product.badge,
+      oldPrice
+    };
+  }
+
   function clearCart() {
     const st = loadState();
     st.cart = [];
     saveState(st);
     return getCartSummary();
+  }
+
+  function getProductCartQty(sku, variant = null) {
+    const st = loadState();
+    return st.cart
+      .filter((c) => {
+        if (c.sku !== sku) return false;
+        if (variant && variant.kelvin && c.kelvin !== variant.kelvin) return false;
+        if (variant && variant.finish && c.finish !== variant.finish) return false;
+        return true;
+      })
+      .reduce((sum, item) => sum + Number(item.qty || 1), 0);
+  }
+
+  function stepProductCartQty(sku, delta, variant = null) {
+    const st = loadState();
+    const prod = st.products.find((p) => p.sku === sku);
+    if (!prod) return getCartSummary();
+
+    let idx = -1;
+    if (variant && variant.kelvin && variant.finish) {
+      idx = st.cart.findIndex((c) => c.sku === sku && c.kelvin === variant.kelvin && c.finish === variant.finish);
+    } else {
+      idx = st.cart.findIndex((c) => c.sku === sku);
+    }
+
+    if (idx === -1) {
+      if (delta > 0) {
+        st.cart.push({
+          sku,
+          qty: delta,
+          kelvin: (variant && variant.kelvin) || prod.kelvin,
+          finish: (variant && variant.finish) || prod.finish
+        });
+      }
+    } else {
+      const nextQty = Number(st.cart[idx].qty || 1) + delta;
+      if (nextQty <= 0) {
+        st.cart.splice(idx, 1);
+      } else {
+        st.cart[idx].qty = nextQty;
+      }
+    }
+
+    saveState(st);
+    return getCartSummary();
+  }
+
+  function renderCardCartControl(sku) {
+    const qty = getProductCartQty(sku);
+    const safeSku = escapeHtml(sku);
+    if (qty > 0) {
+      return `
+        <div class="card-cart-stepper" data-sku="${safeSku}">
+          <button type="button" class="card-step-btn" data-step="-1" data-sku="${safeSku}" aria-label="Уменьшить количество">${ICONS.minus}</button>
+          <button type="button" class="card-step-label tabular-nums" data-open-cart="1" title="Открыть корзину">${qty} в корзине</button>
+          <button type="button" class="card-step-btn" data-step="1" data-sku="${safeSku}" aria-label="Увеличить количество">${ICONS.plus}</button>
+        </div>
+      `;
+    }
+    return `
+      <button type="button" class="btn btn-primary btn-sm card-buy-btn add-card-cart" data-cart-sku="${safeSku}">
+        ${ICONS.bagSm}
+        <span>В корзину</span>
+      </button>
+    `;
   }
 
   function getFavorites() {
@@ -448,6 +540,8 @@
   function syncHeaderBadges() {
     const { count, total } = getCartSummary();
     const favCount = getFavorites().length;
+    const newOrdersCount = getOrders().filter((o) => o.status === 'Новый').length;
+
     const cartCountEl = document.getElementById('cart-count-badge');
     const cartSubtotalEl = document.getElementById('cart-subtotal');
     const favCountEl = document.getElementById('fav-count-badge');
@@ -457,34 +551,100 @@
       favCountEl.textContent = String(favCount);
       favCountEl.hidden = favCount === 0;
     }
+
+    const mobCartBadge = document.getElementById('mobile-cart-badge');
+    const mobFavBadge = document.getElementById('mobile-fav-badge');
+    const mobAdminBadge = document.getElementById('mobile-admin-badge');
+    if (mobCartBadge) {
+      mobCartBadge.textContent = String(count);
+      mobCartBadge.hidden = count === 0;
+    }
+    if (mobFavBadge) {
+      mobFavBadge.textContent = String(favCount);
+      mobFavBadge.hidden = favCount === 0;
+    }
+    if (mobAdminBadge) {
+      mobAdminBadge.textContent = String(newOrdersCount);
+      mobAdminBadge.hidden = newOrdersCount === 0;
+    }
   }
 
   function ensureOverlaysExist() {
-    if (document.getElementById('cart-drawer')) return;
-    const wrapper = document.createElement('div');
-    wrapper.innerHTML = `
-      <div id="fav-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="fav-drawer-title">
-        <div class="drawer-panel">
-          <div class="overlay-head">
-            <h2 id="fav-drawer-title" class="overlay-title">Избранное</h2>
-            <button type="button" id="close-fav-drawer" class="icon-square-btn" aria-label="Закрыть избранное">${ICONS.close}</button>
+    if (!document.getElementById('cart-drawer')) {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = `
+        <div id="fav-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="fav-drawer-title">
+          <div class="drawer-panel">
+            <div class="overlay-head">
+              <h2 id="fav-drawer-title" class="overlay-title">Избранное</h2>
+              <button type="button" id="close-fav-drawer" class="icon-square-btn" aria-label="Закрыть избранное">${ICONS.close}</button>
+            </div>
+            <div id="fav-drawer-body" class="overlay-body"></div>
           </div>
-          <div id="fav-drawer-body" class="overlay-body"></div>
         </div>
-      </div>
 
-      <div id="cart-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
-        <div class="drawer-panel">
-          <div class="overlay-head">
-            <h2 id="cart-drawer-title" class="overlay-title">Корзина и оформление заказа</h2>
-            <button type="button" id="close-cart-drawer" class="icon-square-btn" aria-label="Закрыть корзину">${ICONS.close}</button>
+        <div id="cart-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+          <div class="drawer-panel">
+            <div class="overlay-head">
+              <h2 id="cart-drawer-title" class="overlay-title">Корзина и оформление заказа</h2>
+              <button type="button" id="close-cart-drawer" class="icon-square-btn" aria-label="Закрыть корзину">${ICONS.close}</button>
+            </div>
+            <div id="cart-drawer-body" class="overlay-body"></div>
+            <div id="cart-drawer-foot" class="overlay-foot"></div>
           </div>
-          <div id="cart-drawer-body" class="overlay-body"></div>
-          <div id="cart-drawer-foot" class="overlay-foot"></div>
         </div>
-      </div>
-    `;
-    document.body.appendChild(wrapper);
+
+        <div id="mobile-catalog-sheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="mobile-cat-title">
+          <div class="sheet-panel">
+            <div class="overlay-head">
+              <h2 id="mobile-cat-title" class="overlay-title">Каталог и подбор</h2>
+              <button type="button" id="close-mobile-cat" class="icon-square-btn" aria-label="Закрыть каталог">${ICONS.close}</button>
+            </div>
+            <div id="mobile-catalog-body" class="overlay-body"></div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(wrapper);
+    }
+
+    if (!document.getElementById('mobile-tabbar')) {
+      const nav = document.createElement('nav');
+      nav.id = 'mobile-tabbar';
+      nav.className = 'mobile-tabbar';
+      nav.setAttribute('aria-label', 'Мобильная навигация');
+      nav.innerHTML = `
+        <a href="index.html" id="mobile-tab-home" class="mobile-tab">
+          ${ICONS.home}
+          <span>Витрина</span>
+        </a>
+        <button type="button" id="mobile-tab-catalog" class="mobile-tab">
+          ${ICONS.catalogGrid}
+          <span>Каталог</span>
+        </button>
+        <button type="button" id="mobile-tab-fav" class="mobile-tab">
+          <span class="mobile-tab-icon-wrap">
+            ${ICONS.heart}
+            <span id="mobile-fav-badge" class="mobile-tab-badge tabular-nums" hidden>0</span>
+          </span>
+          <span>Избранное</span>
+        </button>
+        <button type="button" id="mobile-tab-cart" class="mobile-tab">
+          <span class="mobile-tab-icon-wrap">
+            ${ICONS.bag}
+            <span id="mobile-cart-badge" class="mobile-tab-badge is-primary tabular-nums" hidden>0</span>
+          </span>
+          <span>Корзина</span>
+        </button>
+        <a href="admin.html" id="mobile-tab-admin" class="mobile-tab">
+          <span class="mobile-tab-icon-wrap">
+            ${ICONS.tune}
+            <span id="mobile-admin-badge" class="mobile-tab-badge tabular-nums" hidden>0</span>
+          </span>
+          <span>Админка</span>
+        </a>
+      `;
+      document.body.appendChild(nav);
+    }
   }
 
   function renderFavoritesDrawer() {
@@ -512,6 +672,7 @@
       btn.addEventListener('click', () => {
         addToCart(btn.dataset.sku, 1);
         syncHeaderBadges();
+        if (typeof window.__formaStateNotify === 'function') window.__formaStateNotify();
         showToast('Товар добавлен в корзину');
       });
     });
@@ -609,6 +770,7 @@
         updateCartQty(Number(b.dataset.idx), -1);
         syncHeaderBadges();
         renderCartDrawer();
+        if (typeof window.__formaStateNotify === 'function') window.__formaStateNotify();
       });
     });
     body.querySelectorAll('.cart-inc').forEach((b) => {
@@ -616,6 +778,7 @@
         updateCartQty(Number(b.dataset.idx), 1);
         syncHeaderBadges();
         renderCartDrawer();
+        if (typeof window.__formaStateNotify === 'function') window.__formaStateNotify();
       });
     });
     body.querySelectorAll('.cart-del').forEach((b) => {
@@ -623,6 +786,7 @@
         removeFromCart(Number(b.dataset.idx));
         syncHeaderBadges();
         renderCartDrawer();
+        if (typeof window.__formaStateNotify === 'function') window.__formaStateNotify();
       });
     });
 
@@ -642,6 +806,32 @@
     });
   }
 
+  function closeAllOverlays() {
+    const favDrawer = document.getElementById('fav-drawer');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const mobileCatalogSheet = document.getElementById('mobile-catalog-sheet');
+    const filterSidebar = document.getElementById('filter-sidebar');
+    const filterBackdrop = document.getElementById('filter-backdrop');
+    const sortSheet = document.getElementById('mobile-sort-sheet');
+    if (favDrawer) favDrawer.hidden = true;
+    if (cartDrawer) cartDrawer.hidden = true;
+    if (mobileCatalogSheet) mobileCatalogSheet.hidden = true;
+    if (filterSidebar) filterSidebar.classList.remove('is-open');
+    if (filterBackdrop) filterBackdrop.hidden = true;
+    if (sortSheet) sortSheet.hidden = true;
+    document.getElementById('mobile-tab-catalog')?.classList.remove('is-active');
+  }
+
+  function openCartDrawer() {
+    ensureOverlaysExist();
+    closeAllOverlays();
+    const cartDrawer = document.getElementById('cart-drawer');
+    if (cartDrawer) {
+      renderCartDrawer();
+      cartDrawer.hidden = false;
+    }
+  }
+
   function initSharedShell(options = {}) {
     window.__formaStateNotify = options.onStateChange || null;
     ensureOverlaysExist();
@@ -658,6 +848,121 @@
     const cartBtn = document.getElementById('open-cart-btn');
     const cartDrawer = document.getElementById('cart-drawer');
     const closeCartBtn = document.getElementById('close-cart-drawer');
+
+    const mobileHomeTab = document.getElementById('mobile-tab-home');
+    const mobileCatalogTab = document.getElementById('mobile-tab-catalog');
+    const mobileFavTab = document.getElementById('mobile-tab-fav');
+    const mobileCartTab = document.getElementById('mobile-tab-cart');
+    const mobileAdminTab = document.getElementById('mobile-tab-admin');
+    const mobileCatalogSheet = document.getElementById('mobile-catalog-sheet');
+    const mobileCatalogBody = document.getElementById('mobile-catalog-body');
+    const closeMobileCatBtn = document.getElementById('close-mobile-cat');
+
+    if (mobileHomeTab) mobileHomeTab.classList.toggle('is-active', options.page === 'catalog');
+    if (mobileAdminTab) mobileAdminTab.classList.toggle('is-active', options.page === 'admin');
+
+    function populateMobileCatalogSheet() {
+      if (!mobileCatalogBody) return;
+      const visible = getVisibleProducts();
+      const counts = {};
+      visible.forEach((p) => {
+        counts[p.category] = (counts[p.category] || 0) + 1;
+      });
+      const catCards = cfg.categories.map((c) => {
+        const cnt = c.id === 'all' ? visible.length : (counts[c.id] || 0);
+        return `
+          <a href="index.html?cat=${encodeURIComponent(c.id)}" class="sheet-cat-card" data-mcat="${escapeHtml(c.id)}">
+            <span class="sheet-cat-title">${escapeHtml(c.label)}</span>
+            <span class="sheet-cat-count tabular-nums">${productWord(cnt)}</span>
+          </a>
+        `;
+      }).join('');
+      const scenarioLinks = cfg.quickScenarios.map((s) => `
+        <a href="${escapeHtml(s.href)}" class="mega-link">
+          <span>${escapeHtml(s.label)}</span>
+          <span class="mega-count">${escapeHtml(s.meta)}</span>
+        </a>
+      `).join('');
+
+      mobileCatalogBody.innerHTML = `
+        <div>
+          <h3 class="mega-col-title">Разделы каталога</h3>
+          <div class="sheet-cat-grid">${catCards}</div>
+        </div>
+        <div>
+          <h3 class="mega-col-title">Быстрый подбор по задаче</h3>
+          <div class="mega-list">${scenarioLinks}</div>
+        </div>
+        <div class="sheet-contact-card">
+          <div class="sheet-contact-row">
+            <a href="${escapeHtml(cfg.brand.phoneHref)}" class="utility-phone tabular-nums">${escapeHtml(cfg.brand.phone)}</a>
+            <a href="admin.html" class="demo-admin-pill">${ICONS.tune} Демо-админка</a>
+          </div>
+          <div class="sheet-contact-note">${escapeHtml(cfg.brand.deliveryNote)} · ${escapeHtml(cfg.brand.hoursNote)}</div>
+        </div>
+      `;
+
+      if (typeof options.onCategorySelect === 'function') {
+        mobileCatalogBody.querySelectorAll('[data-mcat]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            options.onCategorySelect(link.dataset.mcat);
+            closeAllOverlays();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+    }
+
+    if (mobileHomeTab && options.page === 'catalog') {
+      mobileHomeTab.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeAllOverlays();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    if (mobileCatalogTab && mobileCatalogSheet) {
+      mobileCatalogTab.addEventListener('click', () => {
+        const willOpen = mobileCatalogSheet.hidden;
+        closeAllOverlays();
+        if (willOpen) {
+          populateMobileCatalogSheet();
+          mobileCatalogSheet.hidden = false;
+          mobileCatalogTab.classList.add('is-active');
+        }
+      });
+      closeMobileCatBtn?.addEventListener('click', () => {
+        mobileCatalogSheet.hidden = true;
+        mobileCatalogTab.classList.remove('is-active');
+      });
+      mobileCatalogSheet.addEventListener('click', (e) => {
+        if (e.target === mobileCatalogSheet) {
+          mobileCatalogSheet.hidden = true;
+          mobileCatalogTab.classList.remove('is-active');
+        }
+      });
+    }
+
+    mobileFavTab?.addEventListener('click', () => {
+      if (!favDrawer) return;
+      const willOpen = favDrawer.hidden;
+      closeAllOverlays();
+      if (willOpen) {
+        renderFavoritesDrawer();
+        favDrawer.hidden = false;
+      }
+    });
+
+    mobileCartTab?.addEventListener('click', () => {
+      if (!cartDrawer) return;
+      const willOpen = cartDrawer.hidden;
+      closeAllOverlays();
+      if (willOpen) {
+        renderCartDrawer();
+        cartDrawer.hidden = false;
+      }
+    });
 
     function populateMegaMenu() {
       if (!megaMenu) return;
@@ -804,6 +1109,7 @@
 
     if (favBtn && favDrawer) {
       favBtn.addEventListener('click', () => {
+        closeAllOverlays();
         renderFavoritesDrawer();
         favDrawer.hidden = false;
       });
@@ -815,8 +1121,7 @@
 
     if (cartBtn && cartDrawer) {
       cartBtn.addEventListener('click', () => {
-        renderCartDrawer();
-        cartDrawer.hidden = false;
+        openCartDrawer();
       });
       closeCartBtn?.addEventListener('click', () => { cartDrawer.hidden = true; });
       cartDrawer.addEventListener('click', (e) => {
@@ -846,8 +1151,7 @@
           catalogBtn?.setAttribute('aria-expanded', 'false');
         }
         if (searchDropdown) searchDropdown.hidden = true;
-        if (favDrawer) favDrawer.hidden = true;
-        if (cartDrawer) cartDrawer.hidden = true;
+        closeAllOverlays();
       }
     });
   }
@@ -858,6 +1162,7 @@
     formatRub,
     productWord,
     getSwatchClass,
+    getOldPriceInfo,
     getProducts,
     getVisibleProducts,
     getProductBySku,
@@ -868,6 +1173,10 @@
     bulkAdjustPrices,
     getCart,
     getCartSummary,
+    getProductCartQty,
+    stepProductCartQty,
+    renderCardCartControl,
+    openCartDrawer,
     addToCart,
     updateCartQty,
     removeFromCart,

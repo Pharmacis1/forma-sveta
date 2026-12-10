@@ -14,6 +14,28 @@
   <div class="page-shell">
     <!-- Top Utility Bar -->
     <div class="utility-bar">
+      <div class="container mobile-brand-strip">
+        <a href="index.html" class="brand-link mobile-brand-link">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="5" stroke="#111315" stroke-width="1.5"/>
+            <path d="M8 8H20" stroke="#111315" stroke-width="2" stroke-linecap="square"/>
+            <path d="M14 8V20" stroke="#1D4ED8" stroke-width="2" stroke-linecap="square"/>
+            <circle cx="14" cy="20" r="2.2" fill="#1D4ED8"/>
+          </svg>
+          <span>Форма света</span>
+        </a>
+        <div class="mobile-top-right">
+          <a href="tel:+74956421890" class="mobile-top-phone tabular-nums" aria-label="Позвонить +7 (495) 642-18-90">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span class="mobile-phone-text">+7 (495) 642-18-90</span>
+          </a>
+          <a href="admin.html" class="mobile-top-admin">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>Админка</span>
+          </a>
+        </div>
+      </div>
+
       <div class="container utility-inner">
         <div class="utility-left">
           <span class="utility-note">
@@ -55,11 +77,15 @@
           <div id="mega-menu" class="mega-menu" hidden></div>
         </div>
 
+        <a href="index.html" class="mobile-pdp-back" aria-label="Назад в каталог">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+
         <div class="search-wrap">
           <label class="search-box">
             <span class="sr-only">Поиск по каталогу</span>
             <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
-            <input id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по названию, артикулу или серии (например, FS-TRK или 3000K)" class="search-input">
+            <input id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по названию, артикулу, 3000K..." class="search-input">
             <button id="clear-search-btn" type="button" class="search-clear" hidden aria-label="Очистить поиск">
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -98,6 +124,9 @@
         <div class="pdp-gallery">
           <div id="pdp-main-stage" class="pdp-main-stage">
             <span id="pdp-badge" class="card-badge card-badge-hit" hidden>Хит</span>
+            <button id="pdp-fav-btn" type="button" class="card-fav-btn pdp-fav-btn" aria-label="Добавить в избранное">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1.2 8.2 3 5 6.4 5c2 0 3.6 1 4.6 2.5C12 6 13.6 5 15.6 5 19 5 20.8 8.2 19.5 11.3c-2 4.5-7.5 9.2-7.5 9.2z"/></svg>
+            </button>
             <img id="pdp-main-img" src="assets/prod-track-linear.svg" alt="Светильник">
             <div id="pdp-blueprint-wrap" hidden style="width:100%;height:100%"></div>
           </div>
@@ -105,12 +134,15 @@
           <div class="pdp-thumbs">
             <button type="button" class="pdp-thumb-btn" data-view="main" aria-label="Основной ракурс" aria-pressed="true">
               <img id="thumb-main-img" src="assets/prod-track-linear.svg" alt="Основной ракурс">
+              <span class="pdp-thumb-caption">Фото</span>
             </button>
             <button type="button" class="pdp-thumb-btn" data-view="beam" aria-label="Световой луч в интерьере" aria-pressed="false">
               <img src="assets/prod-beam-interior.svg" class="is-cover" alt="Световой луч в интерьере">
+              <span class="pdp-thumb-caption">Интерьер</span>
             </button>
             <button type="button" class="pdp-thumb-btn" data-view="blueprint" aria-label="Технический чертеж габаритов" aria-pressed="false">
               <span id="thumb-blueprint-mini" style="width:100%;height:100%;display:block"></span>
+              <span class="pdp-thumb-caption">Чертеж</span>
             </button>
           </div>
         </div>
@@ -168,7 +200,10 @@
           <div class="pdp-price-row">
             <div>
               <span class="pdp-price-caption">Цена за 1 шт.</span>
-              <span id="pdp-price" class="pdp-price-value tabular-nums">8 900 ₽</span>
+              <div class="pdp-price-line">
+                <span id="pdp-price" class="pdp-price-value tabular-nums">8 900 ₽</span>
+                <span id="pdp-old-price" class="card-old-price pdp-old-price tabular-nums" hidden></span>
+              </div>
             </div>
 
             <div class="qty-stepper" role="group" aria-label="Количество">
@@ -256,6 +291,20 @@
       <div class="overlay-foot">
         <button id="qtg-submit-btn" type="button" class="btn btn-primary btn-block">Скопировать и отправить заявку в админку</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Purchase Bar -->
+  <div id="pdp-sticky-bar" class="pdp-sticky-bar" hidden>
+    <div class="pdp-sticky-meta">
+      <div id="pdp-sticky-price" class="pdp-sticky-price tabular-nums">8 900 ₽</div>
+      <div id="pdp-sticky-variant" class="pdp-sticky-variant">3000K · Черный</div>
+    </div>
+    <div class="pdp-sticky-actions">
+      <button id="pdp-sticky-tg" type="button" class="btn btn-secondary btn-sm pdp-sticky-tg" aria-label="Быстрый заказ в Telegram">
+        <svg class="icon icon-sm" style="color:var(--primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <div id="pdp-sticky-cart-slot" class="pdp-sticky-cart-slot"></div>
     </div>
   </div>
 

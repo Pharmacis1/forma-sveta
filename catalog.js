@@ -3,7 +3,14 @@
   const store = window.FormaSvetaStore;
   if (!cfg || !store) return;
 
-  const PAGE_SIZE = 9;
+  const PAGE_SIZE = 12;
+
+  const SORT_LABELS = {
+    popular: 'Популярные',
+    'price-asc': 'Сначала дешевле',
+    'price-desc': 'Сначала дороже',
+    stock: 'По остатку'
+  };
 
   const filterState = {
     category: 'all',
@@ -18,7 +25,8 @@
     badgeFilter: '',
     sort: 'popular',
     view: 'grid',
-    page: 1
+    page: 1,
+    loadedPages: 1
   };
 
   const els = {
@@ -26,18 +34,34 @@
     breadcrumbs: document.getElementById('catalog-breadcrumbs'),
     h1: document.getElementById('catalog-h1'),
     foundCounter: document.getElementById('found-counter'),
+    toolbarRow: document.querySelector('.toolbar-row'),
     activeChips: document.getElementById('active-filters-list'),
     sortSelect: document.getElementById('sort-select'),
     viewGridBtn: document.getElementById('view-grid-btn'),
     viewListBtn: document.getElementById('view-list-btn'),
     filterSidebar: document.getElementById('filter-sidebar'),
+    filterBackdrop: document.getElementById('filter-backdrop'),
+    filterSheetClose: document.getElementById('filter-sheet-close'),
+    filterSheetReset: document.getElementById('filter-sheet-reset'),
     mobileFilterBtn: document.getElementById('mobile-filter-toggle'),
+    mobileFilterPill: document.getElementById('mobile-filter-pill'),
+    mobileFilterBadge: document.getElementById('mobile-filter-badge'),
+    mobileSortBtn: document.getElementById('mobile-sort-btn'),
+    mobileSortLabel: document.getElementById('mobile-sort-label'),
+    mobileSortSheet: document.getElementById('mobile-sort-sheet'),
+    closeSortSheet: document.getElementById('close-sort-sheet'),
+    mobileViewToggle: document.getElementById('mobile-view-toggle'),
+    mobileFeedTitle: document.getElementById('mobile-feed-title'),
+    mobileFeedCount: document.getElementById('mobile-feed-count'),
+    mobileResetBtn: document.getElementById('mobile-reset-btn'),
     inStockToggle: document.getElementById('in-stock-toggle'),
     priceMinInput: document.getElementById('price-min-input'),
     priceMaxInput: document.getElementById('price-max-input'),
     priceMaxSlider: document.getElementById('price-max-slider'),
     sidebarApplyBtn: document.getElementById('sidebar-apply-btn'),
     grid: document.getElementById('product-grid'),
+    loadMoreWrap: document.getElementById('load-more-wrap'),
+    loadMoreBtn: document.getElementById('load-more-btn'),
     pagination: document.getElementById('pagination-bar'),
     searchInput: document.getElementById('catalog-search'),
     clearSearchBtn: document.getElementById('clear-search-btn')
@@ -152,9 +176,61 @@
       btn.addEventListener('click', () => {
         filterState.category = btn.dataset.cat;
         filterState.page = 1;
+        filterState.loadedPages = 1;
         renderAll();
       });
     });
+  }
+
+  function countActiveFilters() {
+    let n = 0;
+    if (filterState.query) n += 1;
+    if (filterState.inStockOnly) n += 1;
+    if (filterState.minPrice > 2400 || filterState.maxPrice < 48000) n += 1;
+    n += filterState.kelvins.length;
+    n += filterState.finishes.length;
+    n += filterState.wattRanges.length;
+    n += filterState.ips.length;
+    if (filterState.badgeFilter) n += 1;
+    return n;
+  }
+
+  function syncMobileControls(totalCount) {
+    const catObj = cfg.categories.find((c) => c.id === filterState.category) || cfg.categories[0];
+    if (els.mobileFeedTitle) els.mobileFeedTitle.textContent = catObj.label;
+    if (els.mobileFeedCount) els.mobileFeedCount.textContent = store.productWord(totalCount);
+
+    const activeCnt = countActiveFilters();
+    if (els.mobileFilterBadge) {
+      els.mobileFilterBadge.textContent = String(activeCnt);
+      els.mobileFilterBadge.hidden = activeCnt === 0;
+    }
+    if (els.mobileResetBtn) {
+      els.mobileResetBtn.hidden = activeCnt === 0 && filterState.category === 'all';
+    }
+    if (els.mobileSortLabel) {
+      els.mobileSortLabel.textContent = SORT_LABELS[filterState.sort] || 'Популярные';
+    }
+    document.querySelectorAll('.sort-sheet-opt').forEach((opt) => {
+      opt.classList.toggle('is-active', opt.dataset.sort === filterState.sort);
+    });
+
+    document.querySelectorAll('[data-quick]').forEach((btn) => {
+      const q = btn.dataset.quick;
+      let pressed = false;
+      if (q === 'instock') pressed = filterState.inStockOnly;
+      else if (q === 'hit') pressed = filterState.badgeFilter === 'hit';
+      else if (q === 'sale') pressed = filterState.badgeFilter === 'sale';
+      else if (q === '2700K' || q === '3000K') pressed = filterState.kelvins.includes(q);
+      else if (q === 'ip44') pressed = filterState.ips.includes('IP44') && filterState.ips.includes('IP65');
+      btn.setAttribute('aria-pressed', String(pressed));
+    });
+
+    if (els.mobileViewToggle) {
+      const isList = filterState.view === 'list';
+      els.mobileViewToggle.setAttribute('aria-pressed', String(isList));
+      els.mobileViewToggle.innerHTML = isList ? store.ICONS.grid : store.ICONS.list;
+    }
   }
 
   function renderHeaderMeta(totalCount) {
@@ -164,6 +240,8 @@
     if (els.h1) els.h1.textContent = title;
     if (els.foundCounter) els.foundCounter.textContent = `Найдено ${store.productWord(totalCount)}`;
     if (els.sidebarApplyBtn) els.sidebarApplyBtn.textContent = `Показать ${store.productWord(totalCount)}`;
+
+    syncMobileControls(totalCount);
 
     if (els.breadcrumbs) {
       const parts = [
@@ -196,9 +274,11 @@
     }
 
     if (!chips.length) {
-      els.activeChips.innerHTML = '<span style="font-size:13px;color:var(--on-surface-variant)">Фильтры не выбраны: показаны актуальные позиции каталога</span>';
+      els.toolbarRow?.classList.add('is-empty');
+      els.activeChips.innerHTML = '<span class="empty-filters-note" style="font-size:13px;color:var(--on-surface-variant)">Фильтры не выбраны: показаны актуальные позиции каталога</span>';
       return;
     }
+    els.toolbarRow?.classList.remove('is-empty');
 
     els.activeChips.innerHTML = chips.map((c) => `
       <span class="active-chip">
@@ -233,6 +313,7 @@
           filterState.badgeFilter = '';
         }
         filterState.page = 1;
+        filterState.loadedPages = 1;
         syncSidebarInputs();
         renderAll();
       });
@@ -253,18 +334,65 @@
     filterState.ips = [];
     filterState.badgeFilter = '';
     filterState.page = 1;
+    filterState.loadedPages = 1;
     if (els.searchInput) els.searchInput.value = '';
     if (els.clearSearchBtn) els.clearSearchBtn.hidden = true;
     syncSidebarInputs();
     renderAll();
   }
 
+  function bindCardActions() {
+    els.grid.querySelectorAll('.add-card-cart').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        store.stepProductCartQty(btn.dataset.cartSku, 1);
+        store.syncHeaderBadges();
+        const cardFooter = btn.closest('.card-footer');
+        if (cardFooter) {
+          cardFooter.innerHTML = store.renderCardCartControl(btn.dataset.cartSku);
+          bindCardActions();
+        }
+        store.showToast('Добавлено в корзину');
+      });
+    });
+
+    els.grid.querySelectorAll('.card-step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sku = btn.dataset.sku;
+        const delta = Number(btn.dataset.step);
+        store.stepProductCartQty(sku, delta);
+        store.syncHeaderBadges();
+        const cardFooter = btn.closest('.card-footer');
+        if (cardFooter) {
+          cardFooter.innerHTML = store.renderCardCartControl(sku);
+          bindCardActions();
+        }
+      });
+    });
+
+    els.grid.querySelectorAll('[data-open-cart]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        store.openCartDrawer();
+      });
+    });
+
+    els.grid.querySelectorAll('.card-fav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = store.toggleFavorite(btn.dataset.favSku);
+        btn.classList.toggle('is-active', res.active);
+        store.syncHeaderBadges();
+      });
+    });
+  }
+
   function renderGrid(filtered) {
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
     if (filterState.page > totalPages) filterState.page = totalPages;
 
-    const start = (filterState.page - 1) * PAGE_SIZE;
-    const pageItems = filtered.slice(start, start + PAGE_SIZE);
+    const start = filterState.page === 1 ? 0 : (filterState.page - 1) * PAGE_SIZE;
+    const end = filterState.page === 1
+      ? Math.min(filtered.length, PAGE_SIZE * filterState.loadedPages)
+      : Math.min(filtered.length, start + PAGE_SIZE);
+    const pageItems = filtered.slice(start, end);
 
     els.grid.classList.toggle('view-list', filterState.view === 'list');
 
@@ -277,6 +405,7 @@
         </div>
       `;
       document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
+      if (els.loadMoreWrap) els.loadMoreWrap.hidden = true;
       els.pagination.innerHTML = '';
       return;
     }
@@ -285,20 +414,18 @@
       const badgeClass = p.badge === 'Хит'
         ? 'card-badge-hit'
         : (p.badge === 'Новинка' ? 'card-badge-new' : 'card-badge-sale');
-      const stockClass = p.stock <= 0 ? 'stock-pill-out' : (p.stock <= 2 ? 'stock-pill-low' : 'stock-pill-ok');
+      const stockClass = p.stock <= 0 ? 'is-out' : (p.stock <= 2 ? 'is-low' : 'is-ok');
       const stockLabel = p.stock <= 0
-        ? 'Нет в наличии'
-        : (p.stock <= 2 ? `Мало · ${p.stock} шт.` : `В наличии · ${p.stock} шт.`);
+        ? 'Под заказ'
+        : (p.stock <= 2 ? `Осталось ${p.stock} шт.` : `В наличии · ${p.stock} шт.`);
       const favActive = store.isFavorite(p.sku);
+      const priceInfo = store.getOldPriceInfo(p);
+      const urgencyPct = p.stock > 0 && p.stock <= 3 ? Math.max(16, Math.round((p.stock / 5) * 100)) : 0;
 
       return `
         <article class="product-card" data-sku="${store.escapeHtml(p.sku)}">
           <div class="card-media">
             ${p.badge ? `<span class="card-badge ${badgeClass}">${store.escapeHtml(p.badge)}</span>` : ''}
-            <span class="stock-pill ${stockClass} tabular-nums">
-              <span class="dot dot-sm"></span>
-              <span>${stockLabel}</span>
-            </span>
             <a href="product.html?id=${encodeURIComponent(p.sku)}">
               <img src="${store.escapeHtml(p.photo)}" alt="${store.escapeHtml(p.name)}" loading="lazy">
             </a>
@@ -307,46 +434,53 @@
             </button>
           </div>
           <div class="card-body">
-            <div>
-              <div class="card-sku">Арт. ${store.escapeHtml(p.sku)}</div>
+            <div class="card-price-block">
+              <div class="card-price-line">
+                <span class="card-price tabular-nums">${store.formatRub(p.price)}</span>
+                ${priceInfo.hasDiscount ? `<span class="card-old-price tabular-nums">${store.formatRub(priceInfo.oldPrice)}</span>` : ''}
+              </div>
+              <div class="card-stock-line ${stockClass} tabular-nums">
+                <span class="dot dot-sm"></span>
+                <span>${stockLabel}</span>
+              </div>
+              ${urgencyPct ? `<div class="card-urgency-bar" aria-hidden="true"><span style="width:${urgencyPct}%"></span></div>` : ''}
+            </div>
+            <div class="card-info-block">
+              <div class="card-meta-row">
+                <span class="card-series">${store.escapeHtml(p.series)}</span>
+                <span class="card-sku">${store.escapeHtml(p.sku)}</span>
+              </div>
               <h2 class="card-title"><a href="product.html?id=${encodeURIComponent(p.sku)}">${store.escapeHtml(p.name)}</a></h2>
               <p class="card-desc-list">${store.escapeHtml(p.description)}</p>
             </div>
             <div class="card-specs">
+              <span class="card-swatch ${store.getSwatchClass(p.finish)}" title="${store.escapeHtml(p.finish)}"></span>
               ${p.wattage ? `<span class="spec-tag">${p.wattage} Вт</span>` : `<span class="spec-tag">${store.escapeHtml(p.voltage)}</span>`}
               <span class="spec-tag">${store.escapeHtml(p.kelvin)}</span>
               <span class="spec-tag">${store.escapeHtml(p.ip)}</span>
-              <span class="card-swatch ${store.getSwatchClass(p.finish)}" title="${store.escapeHtml(p.finish)}"></span>
             </div>
             <footer class="card-footer">
-              <span class="card-price tabular-nums">${store.formatRub(p.price)}</span>
-              <button type="button" class="btn btn-primary btn-sm add-card-cart" data-cart-sku="${store.escapeHtml(p.sku)}">В корзину</button>
+              ${store.renderCardCartControl(p.sku)}
             </footer>
           </div>
         </article>
       `;
     }).join('');
 
-    els.grid.querySelectorAll('.add-card-cart').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        store.addToCart(btn.dataset.cartSku, 1);
-        store.syncHeaderBadges();
-        const prev = btn.textContent;
-        btn.textContent = 'В корзине';
-        store.showToast('Добавлено в корзину');
-        setTimeout(() => { btn.textContent = prev; }, 1200);
-      });
-    });
+    bindCardActions();
 
-    els.grid.querySelectorAll('.card-fav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const res = store.toggleFavorite(btn.dataset.favSku);
-        btn.classList.toggle('is-active', res.active);
-        store.syncHeaderBadges();
-      });
-    });
+    if (els.loadMoreWrap && els.loadMoreBtn) {
+      const remaining = filtered.length - end;
+      if (filterState.page === 1 && remaining > 0) {
+        els.loadMoreWrap.hidden = false;
+        const nextChunk = Math.min(PAGE_SIZE, remaining);
+        els.loadMoreBtn.textContent = `Показать ещё ${store.productWord(nextChunk)} (осталось ${remaining})`;
+      } else {
+        els.loadMoreWrap.hidden = true;
+      }
+    }
 
-    renderPagination(filtered.length, start + 1, Math.min(start + PAGE_SIZE, filtered.length), totalPages);
+    renderPagination(filtered.length, start + 1, end, totalPages);
   }
 
   function renderPagination(total, from, to, totalPages) {
@@ -368,16 +502,18 @@
     els.pagination.querySelectorAll('[data-page]').forEach((btn) => {
       btn.addEventListener('click', () => {
         filterState.page = Number(btn.dataset.page);
+        filterState.loadedPages = 1;
         renderAll();
-        window.scrollTo({ top: 140, behavior: 'smooth' });
+        window.scrollTo({ top: 100, behavior: 'smooth' });
       });
     });
 
     document.getElementById('next-page-btn')?.addEventListener('click', () => {
       if (filterState.page < totalPages) {
         filterState.page += 1;
+        filterState.loadedPages = 1;
         renderAll();
-        window.scrollTo({ top: 140, behavior: 'smooth' });
+        window.scrollTo({ top: 100, behavior: 'smooth' });
       }
     });
   }
@@ -390,10 +526,29 @@
     renderGrid(filtered);
   }
 
+  function openFilterSheet() {
+    els.filterSidebar?.classList.add('is-open');
+    if (els.filterBackdrop) els.filterBackdrop.hidden = false;
+  }
+
+  function closeFilterSheet() {
+    els.filterSidebar?.classList.remove('is-open');
+    if (els.filterBackdrop) els.filterBackdrop.hidden = true;
+  }
+
+  function openSortSheet() {
+    if (els.mobileSortSheet) els.mobileSortSheet.hidden = false;
+  }
+
+  function closeSortSheet() {
+    if (els.mobileSortSheet) els.mobileSortSheet.hidden = true;
+  }
+
   // Event wiring
   els.inStockToggle?.addEventListener('click', () => {
     filterState.inStockOnly = !filterState.inStockOnly;
     filterState.page = 1;
+    filterState.loadedPages = 1;
     syncSidebarInputs();
     renderAll();
   });
@@ -401,6 +556,7 @@
   els.priceMinInput?.addEventListener('input', () => {
     filterState.minPrice = Math.max(0, Number(els.priceMinInput.value) || 0);
     filterState.page = 1;
+    filterState.loadedPages = 1;
     renderAll();
   });
 
@@ -408,6 +564,7 @@
     filterState.maxPrice = Math.max(0, Number(els.priceMaxInput.value) || 60000);
     if (els.priceMaxSlider) els.priceMaxSlider.value = String(Math.min(48000, filterState.maxPrice));
     filterState.page = 1;
+    filterState.loadedPages = 1;
     renderAll();
   });
 
@@ -415,6 +572,7 @@
     filterState.maxPrice = Number(els.priceMaxSlider.value);
     if (els.priceMaxInput) els.priceMaxInput.value = String(filterState.maxPrice);
     filterState.page = 1;
+    filterState.loadedPages = 1;
     renderAll();
   });
 
@@ -427,6 +585,7 @@
         filterState.kelvins.push(k);
       }
       filterState.page = 1;
+      filterState.loadedPages = 1;
       syncSidebarInputs();
       renderAll();
     });
@@ -436,6 +595,7 @@
     chk.addEventListener('change', () => {
       filterState.finishes = Array.from(document.querySelectorAll('.finish-check:checked')).map((c) => c.value);
       filterState.page = 1;
+      filterState.loadedPages = 1;
       renderAll();
     });
   });
@@ -444,6 +604,7 @@
     chk.addEventListener('change', () => {
       filterState.wattRanges = Array.from(document.querySelectorAll('.watt-check:checked')).map((c) => c.value);
       filterState.page = 1;
+      filterState.loadedPages = 1;
       renderAll();
     });
   });
@@ -452,6 +613,7 @@
     chk.addEventListener('change', () => {
       filterState.ips = Array.from(document.querySelectorAll('.ip-check:checked')).map((c) => c.value);
       filterState.page = 1;
+      filterState.loadedPages = 1;
       renderAll();
     });
   });
@@ -459,53 +621,112 @@
   els.sortSelect?.addEventListener('change', () => {
     filterState.sort = els.sortSelect.value;
     filterState.page = 1;
+    filterState.loadedPages = 1;
     renderAll();
   });
 
-  els.viewGridBtn?.addEventListener('click', () => {
-    filterState.view = 'grid';
-    els.viewGridBtn.classList.add('is-active');
-    els.viewListBtn.classList.remove('is-active');
-    els.viewGridBtn.setAttribute('aria-pressed', 'true');
-    els.viewListBtn.setAttribute('aria-pressed', 'false');
-    renderGrid(getFilteredProducts());
+  function setViewMode(mode) {
+    filterState.view = mode;
+    els.viewGridBtn?.classList.toggle('is-active', mode === 'grid');
+    els.viewListBtn?.classList.toggle('is-active', mode === 'list');
+    els.viewGridBtn?.setAttribute('aria-pressed', String(mode === 'grid'));
+    els.viewListBtn?.setAttribute('aria-pressed', String(mode === 'list'));
+    const filtered = getFilteredProducts();
+    syncMobileControls(filtered.length);
+    renderGrid(filtered);
+  }
+
+  els.viewGridBtn?.addEventListener('click', () => setViewMode('grid'));
+  els.viewListBtn?.addEventListener('click', () => setViewMode('list'));
+  els.mobileViewToggle?.addEventListener('click', () => {
+    setViewMode(filterState.view === 'grid' ? 'list' : 'grid');
   });
 
-  els.viewListBtn?.addEventListener('click', () => {
-    filterState.view = 'list';
-    els.viewListBtn.classList.add('is-active');
-    els.viewGridBtn.classList.remove('is-active');
-    els.viewListBtn.setAttribute('aria-pressed', 'true');
-    els.viewGridBtn.setAttribute('aria-pressed', 'false');
-    renderGrid(getFilteredProducts());
-  });
-
-  els.mobileFilterBtn?.addEventListener('click', () => {
-    els.filterSidebar?.classList.toggle('is-open');
-  });
+  els.mobileFilterBtn?.addEventListener('click', openFilterSheet);
+  els.mobileFilterPill?.addEventListener('click', openFilterSheet);
+  els.filterBackdrop?.addEventListener('click', closeFilterSheet);
+  els.filterSheetClose?.addEventListener('click', closeFilterSheet);
+  els.filterSheetReset?.addEventListener('click', resetFilters);
+  els.mobileResetBtn?.addEventListener('click', resetFilters);
 
   els.sidebarApplyBtn?.addEventListener('click', () => {
-    els.filterSidebar?.classList.remove('is-open');
+    closeFilterSheet();
     document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  els.mobileSortBtn?.addEventListener('click', openSortSheet);
+  els.closeSortSheet?.addEventListener('click', closeSortSheet);
+  els.mobileSortSheet?.addEventListener('click', (e) => {
+    if (e.target === els.mobileSortSheet) closeSortSheet();
+  });
+  document.querySelectorAll('.sort-sheet-opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      filterState.sort = opt.dataset.sort;
+      if (els.sortSelect) els.sortSelect.value = filterState.sort;
+      filterState.page = 1;
+      filterState.loadedPages = 1;
+      closeSortSheet();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-quick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.dataset.quick;
+      if (q === 'instock') {
+        filterState.inStockOnly = !filterState.inStockOnly;
+      } else if (q === 'hit') {
+        filterState.badgeFilter = filterState.badgeFilter === 'hit' ? '' : 'hit';
+      } else if (q === 'sale') {
+        filterState.badgeFilter = filterState.badgeFilter === 'sale' ? '' : 'sale';
+      } else if (q === '2700K' || q === '3000K') {
+        if (filterState.kelvins.includes(q)) {
+          filterState.kelvins = filterState.kelvins.filter((x) => x !== q);
+        } else {
+          filterState.kelvins.push(q);
+        }
+      } else if (q === 'ip44') {
+        const both = filterState.ips.includes('IP44') && filterState.ips.includes('IP65');
+        if (both) {
+          filterState.ips = filterState.ips.filter((x) => x !== 'IP44' && x !== 'IP65');
+        } else {
+          if (!filterState.ips.includes('IP44')) filterState.ips.push('IP44');
+          if (!filterState.ips.includes('IP65')) filterState.ips.push('IP65');
+        }
+      }
+      filterState.page = 1;
+      filterState.loadedPages = 1;
+      syncSidebarInputs();
+      renderAll();
+    });
+  });
+
+  els.loadMoreBtn?.addEventListener('click', () => {
+    filterState.loadedPages += 1;
+    renderGrid(getFilteredProducts());
   });
 
   hydrateFiltersFromUrl();
   syncSidebarInputs();
 
   store.initSharedShell({
+    page: 'catalog',
     onCategorySelect: (catId) => {
       filterState.category = catId;
       filterState.page = 1;
+      filterState.loadedPages = 1;
       renderAll();
     },
     onSearchLive: (q) => {
       filterState.query = q;
       filterState.page = 1;
+      filterState.loadedPages = 1;
       renderAll();
     },
     onSearchSubmit: (q) => {
       filterState.query = q;
       filterState.page = 1;
+      filterState.loadedPages = 1;
       renderAll();
     },
     onStateChange: renderAll
